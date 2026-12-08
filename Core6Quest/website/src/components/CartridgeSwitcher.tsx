@@ -31,27 +31,27 @@ function CartridgeConversionCallout({ cartridge }: { cartridge: CartridgeConfig 
       <div className="rounded-lg border border-amber-500/35 bg-amber-950/20 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">
-            5E Semantic Adapter • Pure Core6 Rules
+            Play 5E Adventures With Zero Prep
           </span>
           <span className="rounded border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-200">
-            Zero d20 / AC / Spell Slots
+            No 300-Page Rulebook Required
           </span>
         </div>
         <dl className="mt-3 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
           <div className="rounded border border-slate-800 bg-[#06090F]/80 px-3 py-2">
             <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-              Monster Statblocks
+              Bring Stories You Already Own
             </dt>
             <dd className="mt-0.5 font-medium text-slate-100">
-              Converted to Core6 Threat Tiers, DR, &amp; Deterministic AI Profiles
+              Drop in any classic fantasy adventure PDF and the bad guys run themselves automatically
             </dd>
           </div>
           <div className="rounded border border-slate-800 bg-[#06090F]/80 px-3 py-2">
             <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-              Saves, AC &amp; Spells
+              Fast d6 Action — Same Magic
             </dt>
             <dd className="mt-0.5 font-medium text-slate-100">
-              Unified into DC 4+ Base CT, Cover (+1/+2 DC), &amp; [3, 2, 2] d6 Pools
+              Skip d20 math, spell slots, and flipping monster books—keep the epic dragons and stealthy traps
             </dd>
           </div>
         </dl>
@@ -63,7 +63,7 @@ function CartridgeConversionCallout({ cartridge }: { cartridge: CartridgeConfig 
     <div className="rounded-lg border border-sky-500/30 bg-sky-950/20 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
-          Native Core6 Architecture • Zero Prep
+          Ready Right Out of the Box
         </span>
         <span className="rounded border border-sky-400/40 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
           Immediate Family Table Launch
@@ -72,18 +72,18 @@ function CartridgeConversionCallout({ cartridge }: { cartridge: CartridgeConfig 
       <dl className="mt-3 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
         <div className="rounded border border-slate-800 bg-[#06090F]/80 px-3 py-2">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Tactical Grid &amp; Lighting
+            Zero Board Setup
           </dt>
           <dd className="mt-0.5 font-medium text-slate-100">
-            Pre-authored 3D XCOM Arena JSON with Barrier/High Cover &amp; Overwatch
+            Rain-slicked Sydney streets, cover barriers, and overwatch traps load on every phone in seconds
           </dd>
         </div>
         <div className="rounded border border-slate-800 bg-[#06090F]/80 px-3 py-2">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Campaign Continuity
+            Your Choices Stick
           </dt>
           <dd className="mt-0.5 font-medium text-slate-100">
-            Persistent Scar Keywords &amp; Faction Threads carry across sessions
+            Rivals remember who broke them—every scar and alliance shapes next week&apos;s session
           </dd>
         </div>
       </dl>
@@ -131,18 +131,19 @@ export function CartridgeSwitcher({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-cartridge)]">
-              Cartridge Engine Showcase
+              One Game Engine • Endless Worlds
             </p>
             <h2
               id="cartridges-heading"
               className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
             >
-              One Engine. Infinite Cartridges.
+              Swap Worlds Like Game Cartridges.
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Load native Core6 tactical campaigns or convert any 5E dungeon module on the fly. Every
-              world runs on the same deterministic physical d6 ruleset—switch cartridges below to
-              re-theme the entire tactical preview.
+              Think of Core6 Quest as your console—every adventure is a new cartridge. Play
+              rain-slicked Sydney cyberpunk tonight or drop in a classic fantasy dungeon tomorrow;
+              the look, music, monsters, and battle boards transform instantly while the rules stay
+              effortless.
             </p>
           </div>
 
@@ -290,7 +291,7 @@ export function CartridgeSwitcher({
                               aria-hidden="true"
                             />
                             <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-cartridge)]">
-                              Active Hero • [3, 2, 2] Creation Array
+                              Your Hero • Ready in Seconds
                             </span>
                           </div>
                           <h3 className="mt-1 font-display text-xl font-bold text-white">
@@ -419,16 +420,16 @@ export function CartridgeSwitcher({
                         />
                         <span>
                           <strong className="text-white">
-                            {cartridge.explorationNodes.length}-Node Exploration Graph
+                            {cartridge.explorationNodes.length} Connected Locations
                           </strong>{' '}
-                          (Room / City / State Fog-of-War)
+                          (Secrets hidden until you arrive)
                         </span>
                       </div>
                       <a
                         href="#tactical-preview"
                         className="inline-flex min-h-[44px] shrink-0 items-center font-mono font-semibold text-[var(--accent-cartridge)] underline-offset-4 hover:underline"
                       >
-                        Test Shot Math →
+                        Try This Fight →
                       </a>
                     </div>
                   </div>

@@ -3,10 +3,11 @@ import { Menu, X } from 'lucide-react';
 import type { NavbarProps } from '../types/core6';
 
 const NAV_LINKS = [
-  { href: '#cartridges', label: 'Cartridges' },
-  { href: '#tactical-preview', label: 'Combat Math' },
-  { href: '#architecture', label: 'Table Architecture' },
-  { href: '#manifesto', label: 'Manifesto' },
+  { href: '#how-it-plays', label: 'How It Plays' },
+  { href: '#cartridges', label: 'Worlds' },
+  { href: '#tactical-preview', label: 'Try a Turn' },
+  { href: '#architecture', label: 'Around the Table' },
+  { href: '#manifesto', label: 'Pricing' },
 ] as const;
 
 export function Navbar({ onOpenPlaytest }: NavbarProps) {
@@ -37,8 +38,8 @@ export function Navbar({ onOpenPlaytest }: NavbarProps) {
             <span className="font-display text-base font-bold tracking-[0.12em] text-white sm:text-lg">
               CORE6 QUEST
             </span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400 sm:block">
-              AI GM • Physical d6
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 sm:block">
+              Gloomhaven × XCOM × RPG
             </span>
           </div>
         </a>

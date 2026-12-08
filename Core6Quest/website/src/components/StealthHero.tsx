@@ -172,7 +172,7 @@ export function StealthHero({ onOpenPlaytest, onJumpToPreview }: StealthHeroProp
           <div className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-sky-400/30 bg-[#0B111B]/90 px-3 py-1 backdrop-blur-sm sm:mb-5 sm:px-3.5 sm:py-1.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-cartridge)]" aria-hidden="true" />
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-300 sm:text-xs sm:tracking-[0.16em]">
-              AI Game Master • 3D Tactical Boardgame • Physical d6
+              Gloomhaven × XCOM × Tabletop RPG • No GM Needed
             </span>
           </div>
 
@@ -181,11 +181,11 @@ export function StealthHero({ onOpenPlaytest, onJumpToPreview }: StealthHeroProp
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
-            An interactive <strong className="font-semibold text-white">AI Game Master</strong> and{' '}
-            <strong className="font-semibold text-white">deterministic 3D tactical boardgame</strong> built for the
-            living-room table. Move miniatures across XCOM-grade isometric cover, roll{' '}
-            <strong className="font-semibold text-sky-300">real physical d6 dice</strong> together, and let Core6
-            adjudicate Combat Targets, Enemy AI, and persistent campaign scars with zero prep.
+            The tactical cover combat of <strong className="font-semibold text-white">XCOM</strong>,
+            the co-op dungeon depth of <strong className="font-semibold text-white">Gloomhaven</strong>,
+            and the storytelling freedom of a classic tabletop RPG—all run by your phone.{' '}
+            <strong className="font-semibold text-sky-300">No GM prep. No board to set up.</strong>{' '}
+            Just gather around the table, roll real physical dice, and play tonight.
           </p>
 
           <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -195,7 +195,7 @@ export function StealthHero({ onOpenPlaytest, onJumpToPreview }: StealthHeroProp
               className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[var(--accent-cartridge)] px-6 py-3 font-tactical text-base font-bold uppercase tracking-[0.08em] text-[#06090F] shadow-[0_0_28px_var(--cartridge-glow)] transition-colors hover:brightness-110"
             >
               <Crosshair className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Enter Tactical Preview
+              Try a Live Turn
             </button>
 
             <button
@@ -212,24 +212,24 @@ export function StealthHero({ onOpenPlaytest, onJumpToPreview }: StealthHeroProp
         <div className="mt-6 flex flex-col gap-3 border-t border-slate-800/80 pt-4 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-5">
           <dl className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3 sm:gap-4 lg:gap-6">
             <div className="flex items-center gap-2.5 rounded-md border border-slate-800/90 bg-[#0B111B]/85 px-3 py-1.5 backdrop-blur-sm sm:py-2">
-              <Dices className="h-4 w-4 shrink-0 text-[var(--accent-cartridge)]" aria-hidden="true" />
-              <div>
-                <dt className="font-mono uppercase tracking-wider text-slate-400">Table Resolution</dt>
-                <dd className="font-semibold text-slate-100">Physical d6 vs DC 4+ Base CT</dd>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-md border border-slate-800/90 bg-[#0B111B]/85 px-3 py-1.5 backdrop-blur-sm sm:py-2">
               <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--accent-cartridge)]" aria-hidden="true" />
               <div>
-                <dt className="font-mono uppercase tracking-wider text-slate-400">Enemy AI Engine</dt>
-                <dd className="font-semibold text-slate-100">Deterministic Cover &amp; Focus-Fire</dd>
+                <dt className="font-mono uppercase tracking-wider text-slate-400">No One Sits Out</dt>
+                <dd className="font-semibold text-slate-100">Your phone runs the GM &amp; bad guys</dd>
               </div>
             </div>
             <div className="flex items-center gap-2.5 rounded-md border border-slate-800/90 bg-[#0B111B]/85 px-3 py-1.5 backdrop-blur-sm sm:py-2">
               <Crosshair className="h-4 w-4 shrink-0 text-[var(--accent-cartridge)]" aria-hidden="true" />
               <div>
-                <dt className="font-mono uppercase tracking-wider text-slate-400">Prep Required</dt>
-                <dd className="font-semibold text-slate-100">0 Minutes • Drop-In Cartridges</dd>
+                <dt className="font-mono uppercase tracking-wider text-slate-400">Zero Board Setup</dt>
+                <dd className="font-semibold text-slate-100">Instant 3D map—no cardboard clutter</dd>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5 rounded-md border border-slate-800/90 bg-[#0B111B]/85 px-3 py-1.5 backdrop-blur-sm sm:py-2">
+              <Dices className="h-4 w-4 shrink-0 text-[var(--accent-cartridge)]" aria-hidden="true" />
+              <div>
+                <dt className="font-mono uppercase tracking-wider text-slate-400">Real Dice. Real Table.</dt>
+                <dd className="font-semibold text-slate-100">Roll physical d6s together, skip math</dd>
               </div>
             </div>
           </dl>

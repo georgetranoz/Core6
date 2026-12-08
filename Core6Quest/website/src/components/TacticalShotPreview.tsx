@@ -228,18 +228,18 @@ export function TacticalShotPreview({ cartridge }: TacticalShotPreviewProps) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-cartridge)]">
-              Live Core6 Combat Engine
+              Zero Mental Math • Pure Tabletop Drama
             </p>
             <h2
               id="tactical-preview-heading"
               className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
             >
-              Tactical Shot Preview &amp; Enemy AI Simulator
+              Try a Live Turn: Pick Your Shot, Roll Real Dice
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Toggle cover, flanking, range brackets, and ambush order to compute the exact Core6
-              table callout—then tap your physical d6 successes below to watch deterministic Enemy AI
-              retaliate.
+              Tap a target behind cover or at range—your phone tells you instantly how many dice to
+              roll and what number hits. Roll physical d6s on your table, tap how many hits you
+              got, and watch the bad guys strike back on their own.
             </p>
           </div>
 
@@ -388,7 +388,7 @@ export function TacticalShotPreview({ cartridge }: TacticalShotPreviewProps) {
                       Flanking Position
                     </div>
                     <div className="text-xs text-slate-400">
-                      Two allies on opposite sides/corners (capped at +3d6 total situational bonus)
+                      Trap them between two Heroes for a bonus die (+3d6 max bonus)
                     </div>
                   </div>
                 </div>
@@ -671,7 +671,7 @@ export function TacticalShotPreview({ cartridge }: TacticalShotPreviewProps) {
             <div className="rounded-xl border border-slate-800 bg-[#0B111B] p-5">
               <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <h3 className="font-tactical text-base font-bold uppercase tracking-wider text-white">
-                  Deterministic Combat State &amp; Enemy AI Retaliation Log
+                  Live Story &amp; Enemy Counter-Attack Feed
                 </h3>
                 {encounterCleared && (
                   <span className="rounded-full border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">

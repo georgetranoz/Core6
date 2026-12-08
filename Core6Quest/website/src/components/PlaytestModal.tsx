@@ -198,8 +198,8 @@ export const PlaytestModal: React.FC<PlaytestModalProps> = ({ open, onClose }) =
                 </span>
               </div>
               <p className="mt-2 text-sm text-slate-200">
-                Table reservation verified locally (zero backend transmission in Phase 0 proof).
-                Bring real physical d6 dice—Core6 handles the rest.
+                Your local playtest pass is ready below (no account needed). Grab a handful of d6
+                dice—Core6 runs the adventure.
               </p>
 
               <dl className="mt-4 space-y-2 border-t border-emerald-400/25 pt-4 font-mono text-xs">
@@ -246,8 +246,8 @@ export const PlaytestModal: React.FC<PlaytestModalProps> = ({ open, onClose }) =
         ) : (
           <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-slate-300">
-              Preview the Android-first PWA guest playtest build (playable on desktop and mobile)
-              with zero login friction. Base engine and Text AI GM are free forever.
+              Preview the playtest build right on your phone or laptop—jump in as guests with zero
+              account wall. Base game and Text AI GM are free forever.
             </p>
 
             {/* Name */}
@@ -374,7 +374,7 @@ export const PlaytestModal: React.FC<PlaytestModalProps> = ({ open, onClose }) =
             {/* Footer Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
               <span className="font-mono text-[11px] text-slate-400">
-                Local proof receipt • Zero network call
+                Instant local pass • No spam
               </span>
               <div className="flex items-center gap-2.5">
                 <button

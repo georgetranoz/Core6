@@ -61,8 +61,8 @@ export const Core6BrandFooter: React.FC<Core6BrandFooterProps> = ({
               Everyone plays. Core6 runs the adventure.
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              Built in Sydney by Mango Dog Pty Ltd. Adventure provides the content; Core6
-              provides the deterministic rules.
+              Built in Sydney by Mango Dog Pty Ltd. Gloomhaven co-op, XCOM tactics, and tabletop RPG
+              freedom—all from your phone.
             </p>
           </div>
 
@@ -105,13 +105,11 @@ export const Core6BrandFooter: React.FC<Core6BrandFooterProps> = ({
             />
             <div>
               <p className="font-medium text-slate-200">
-                Privacy-First Tabletop Guarantee &amp; Local Concept Proof
+                Private Adventures &amp; Family-Table Privacy
               </p>
               <p className="mt-1">
-                Zero raw family-room audio is retained beyond active live voice sessions, and
-                uploaded adventure PDFs remain strictly private to the uploader. This Phase 0
-                launch site executes Core6 combat math and playtest registration locally with zero
-                external trackers.
+                Zero raw living-room audio is ever stored after your session, and any adventure PDFs
+                you upload stay strictly private to your table.
               </p>
             </div>
           </div>
@@ -119,28 +117,34 @@ export const Core6BrandFooter: React.FC<Core6BrandFooterProps> = ({
           <div className="flex flex-wrap items-center gap-4">
             <nav aria-label="Footer" className="flex flex-wrap gap-4 text-sm">
               <a
+                href="#how-it-plays"
+                className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cartridge,#38BDF8)]"
+              >
+                How It Plays
+              </a>
+              <a
                 href="#cartridges"
                 className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cartridge,#38BDF8)]"
               >
-                Cartridges
+                Worlds
               </a>
               <a
                 href="#tactical-preview"
                 className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cartridge,#38BDF8)]"
               >
-                Combat Math
+                Try a Turn
               </a>
               <a
                 href="#architecture"
                 className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cartridge,#38BDF8)]"
               >
-                Table Architecture
+                Around the Table
               </a>
               <a
                 href="#manifesto"
                 className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cartridge,#38BDF8)]"
               >
-                Manifesto
+                Pricing
               </a>
             </nav>
 

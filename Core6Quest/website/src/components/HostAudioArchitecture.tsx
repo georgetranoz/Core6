@@ -34,9 +34,9 @@ const INITIATIVE_DIAGRAMS: Record<
     ],
   },
   HERO_AMBUSH: {
-    title: 'Hero Ambush Round 1 Override',
-    subtitle: 'Successful stealth bypass grants the entire Hero squad Round 1 before enemies react.',
-    ruleSource: 'XState \u2192 HERO_SURPRISE_ROUND',
+    title: 'Hero Ambush — You Strike First',
+    subtitle: 'Successful stealth gives every Hero a full opening turn before the enemy can react.',
+    ruleSource: 'Reward For Clever Stealth',
     slots: [
       { label: 'Hero 1 (Ambush)', faction: 'HERO' },
       { label: 'Hero 2 (Ambush)', faction: 'HERO' },
@@ -45,10 +45,10 @@ const INITIATIVE_DIAGRAMS: Record<
     ],
   },
   ENEMY_AMBUSH: {
-    title: 'Enemy Ambush Round 1 Override',
+    title: 'Enemy Ambush — Alarm Tripped!',
     subtitle:
-      'Failed Stealth check trips a guard alarm: XState revokes Hero Round 1 so the entire enemy squad acts uninterrupted.',
-    ruleSource: 'XState \u2192 ENEMY_SURPRISE_ROUND',
+      'Blow a stealth roll near the guards and they open fire first—the whole enemy squad acts before your Heroes can recover.',
+    ruleSource: 'Failed Stealth Consequence',
     slots: [
       { label: 'Enemy AI #1 (Ambush)', faction: 'ENEMY' },
       { label: 'Enemy AI #2 (Ambush)', faction: 'ENEMY' },
@@ -86,21 +86,20 @@ export const HostAudioArchitecture: React.FC<HostAudioArchitectureProps> = ({
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-tactical text-xs font-bold uppercase tracking-[0.26em] text-cyan-400">
-              Multi-Device Tabletop Topology • Zero Echo, Zero Drift
+              Built For the Living Room Table
             </p>
             <h2
               id="host-audio-heading"
               className="mt-3 font-display text-3xl font-bold tracking-wide text-slate-50 sm:text-4xl"
             >
-              One Table Speaker. Silent Client Phones. Single Server Brain.
+              One Voice on the Table. Everyone Plays on Their Phone.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Put three phones around a dining table and naive voice apps echo, double-bill, and
-              hallucinate conflicting game states. Core6 Quest designates one{' '}
-              <strong className="font-semibold text-white">Host Audio Hub</strong> for the room
-              while every other player runs a silent, zero-audio-cost{' '}
-              <strong className="font-semibold text-white">Client Device</strong> locked to their
-              own Hero.
+              Set one{' '}
+              <strong className="font-semibold text-white">Host Phone</strong> down in the middle of
+              the table to speak as your Game Master. Everyone else joins silently on their own
+              phone—moving only their own Heroes, reading along, and talking straight to the GM
+              together with zero speaker echo.
             </p>
           </div>
 
@@ -148,134 +147,130 @@ export const HostAudioArchitecture: React.FC<HostAudioArchitectureProps> = ({
                 </div>
 
                 <h3 className="mt-3 font-tactical text-xl font-bold uppercase tracking-wide text-white">
-                  Tabletop Room Voice Hub
+                  Tabletop Voice Speaker
                 </h3>
 
                 <ul className="mt-4 space-y-2.5 text-sm text-slate-200">
                   <li className="flex items-start gap-2.5">
                     <Volume2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
                     <span>
-                      Outputs live AI GM voice via Web Audio{' '}
-                      <code className="font-mono text-xs text-cyan-200">GainNode</code> + Android
-                      speaker-routing protection.
+                      Plays clear, room-filling AI Game Master narration through your phone or
+                      Bluetooth speaker with one-tap volume &amp; mute.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Mic className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
                     <span>
-                      Captures table talk with echo gating so the AI GM never triggers on its own
-                      output.
+                      Listens to everyone around the table naturally—and won&apos;t interrupt itself
+                      while speaking.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Radio className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
                     <span>
-                      Resilient Host Handoff: if battery dies, any Phone 2+ can claim the Audio
-                      Host role mid-turn without losing context.
+                      Pass the torch anytime: if the Host phone runs low on battery, another player
+                      can take over voice duty mid-fight.
                     </span>
                   </li>
                 </ul>
               </div>
 
               <div className="mt-5 rounded-lg border border-cyan-400/20 bg-[#070B12] px-3 py-2 font-mono text-xs text-cyan-200">
-                Owner Lock: Controls Host&apos;s Heroes ONLY
+                Plays Your Own Heroes • Speaks for the Room
               </div>
             </div>
 
-            {/* Central Authoritative Server LLM Spine */}
+            {/* Shared Story & Enemy Memory */}
             <div className="flex flex-col justify-between rounded-xl border border-amber-400/40 bg-[#101521] p-5 lg:col-span-3">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
                     <Server className="h-4 w-4" aria-hidden="true" />
-                    Cloud Run • Sydney
+                    Shared Story Brain
                   </span>
                   <span className="rounded border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
-                    MIN=0 IDLE $0
+                    LIVE SYNC
                   </span>
                 </div>
 
                 <h3 className="mt-3 font-tactical text-xl font-bold uppercase tracking-wide text-white">
-                  Single Server LLM Context
+                  One World Everyone Shares
                 </h3>
 
                 <ul className="mt-4 space-y-2.5 text-sm text-slate-200">
                   <li className="flex items-start gap-2.5">
                     <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
                     <span>
-                      One authoritative{' '}
-                      <code className="font-mono text-xs text-amber-200">CombatStateTable</code>{' '}
-                      and unified AI GM context—zero client drift.
+                      Every phone looks at the exact same live 3D board, enemy health, and status
+                      effects—never out of sync.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Shield className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
                     <span>
-                      Concurrent inputs from P1 and P2 are tagged by Hero, mechanically reconciled
-                      first, then narrated in order.
+                      When two players act at once from separate phones, the AI GM tracks who did
+                      what and responds to both Heroes by name.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Zap className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
                     <span>
-                      Deterministic Enemy AI +{' '}
-                      <code className="font-mono text-xs text-amber-200">hiddenGmNotes</code>{' '}
-                      secret firewall stay server-side.
+                      Trap triggers, plot twists, and bad-guy moves stay hidden until the story
+                      reveals them—zero accidental spoilers.
                     </span>
                   </li>
                 </ul>
               </div>
 
               <div className="mt-5 rounded-lg border border-amber-400/25 bg-[#070B12] px-3 py-2 font-mono text-xs text-amber-200">
-                Firestore Push Sync → All Devices
+                Instant Sync Across Every Device
               </div>
             </div>
 
-            {/* Phone 2+: Silent Client Devices */}
+            {/* Phone 2+: Companion Phones */}
             <div className="flex flex-col justify-between rounded-xl border border-white/20 bg-[#0D1524] p-5 lg:col-span-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-200">
                     <Smartphone className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                    Phone 2+ • Silent Clients
+                    Phone 2+ • Player Phones
                   </span>
                   <span className="rounded border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
-                    $0 AUDIO COST
+                    ALWAYS $0
                   </span>
                 </div>
 
                 <h3 className="mt-3 font-tactical text-xl font-bold uppercase tracking-wide text-white">
-                  Zero-Echo Player Companions
+                  Private View, Zero Echo
                 </h3>
 
                 <ul className="mt-4 space-y-2.5 text-sm text-slate-200">
                   <li className="flex items-start gap-2.5">
                     <VolumeX className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                     <span>
-                      Strict Silent Mode: zero TTS audio stream, zero speaker echo, and{' '}
-                      <strong className="text-white">$0 extra voice billing</strong> while listening
-                      across the table.
+                      Stays completely quiet so voices never overlap—friends and kids join for{' '}
+                      <strong className="text-white">$0 extra</strong> while listening at the table.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Lock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                     <span>
-                      Hero Ownership Lock (<code className="font-mono text-xs text-emerald-200">ownerUserId === uid</code>):
-                      kids and co-op teammates cannot accidentally move each other&apos;s standees.
+                      Your Heroes, Your Controls: nobody can accidentally drag a teammate&apos;s
+                      miniature or spend their luck tokens.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                     <span>
-                      Full live 3D XCOM board sync, personal Shot Preview, physical d6 quick-tap,
-                      and Tap-to-Discuss AI GM text drawer.
+                      Spin the 3D map, inspect targets, type private questions to the AI GM, and tap
+                      in your physical d6 rolls right from your hand.
                     </span>
                   </li>
                 </ul>
               </div>
 
               <div className="mt-5 rounded-lg border border-emerald-400/20 bg-[#070B12] px-3 py-2 font-mono text-xs text-emerald-200">
-                Owner Lock: Controls Client&apos;s Heroes ONLY
+                Controls Only Your Own Heroes
               </div>
             </div>
           </div>
@@ -285,10 +280,10 @@ export const HostAudioArchitecture: React.FC<HostAudioArchitectureProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-tactical text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
-                  XState Combat Initiative Engine
+                  Dynamic Initiative &amp; Surprise Rounds
                 </p>
                 <h3 className="mt-1 font-tactical text-xl font-bold uppercase tracking-wide text-white">
-                  Alternating Turns + Ambush Round Override
+                  Heroes Go First — Unless You Get Caught
                 </h3>
               </div>
 

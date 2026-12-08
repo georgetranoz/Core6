@@ -4,9 +4,9 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
   'lumenos-reset': {
     id: 'lumenos-reset',
     title: 'Lumenos City: The Reset',
-    subtitle: 'Module 01 — Circular Quay Lockdown',
-    sourceLabel: 'Native Core6 Cartridge',
-    conversionBadge: 'Core6 Native • 0-Prep Ready',
+    subtitle: 'Module 01 — Circular Quay Ambush',
+    sourceLabel: 'Built-In Story',
+    conversionBadge: 'Play Tonight • 0-Prep',
     themeAccentHex: '#38BDF8',
     dioramaImage: '/assets/concept-3d-isometric-lumenos.jpg',
     dioramaAlt:
@@ -14,7 +14,7 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
     encounterTitle: 'Seawall Checkpoint Ambush',
     encounterBrief:
       'Iron Oath Westies enforcers and an autonomous Harbour Patrol Drone pin down your two-Hero squad along the Circular Quay seawall. Hold Barrier Cover, coordinate Flanking, and roll physical d6s at the table.',
-    recommendedXpBand: '0–40 XP (Starting [3, 2, 2] Squad)',
+    recommendedXpBand: 'Starter Squad (0–40 XP)',
     hero: {
       id: 'hero-connor-wolf',
       name: 'Connor Wolf',
@@ -103,7 +103,7 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
         x: 56,
         y: 58,
         state: 'ACTIVE_COMBAT',
-        summary: 'Active 3D XCOM Arena: Iron Oath Enforcer + Harbour Patrol Drone blocking promenade exit.',
+        summary: 'Active 3D Battlefield: Iron Oath Enforcer + Harbour Patrol Drone blocking the seawall.',
       },
       {
         id: 'substation-beta',
@@ -112,7 +112,7 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
         x: 78,
         y: 30,
         state: 'FOG_OF_WAR',
-        summary: 'Quarantined exploration node; 3D tactical grid generates only if alarm or combat triggers.',
+        summary: 'Hidden in shadow until your squad sneaks in or trips an alarm.',
       },
       {
         id: 'breakers-depot',
@@ -140,17 +140,17 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
   'vault-5e': {
     id: 'vault-5e',
     title: '5E Dungeon Vault',
-    subtitle: 'Foreign 5E Module -> Core6 Semantic Conversion',
-    sourceLabel: 'Converted 5E Cartridge',
-    conversionBadge: 'Zero d20 / AC / Spell Slots',
+    subtitle: 'Classic Fantasy Module → Core6',
+    sourceLabel: 'Imported 5E Adventure',
+    conversionBadge: 'No d20 or Spellbook Math',
     themeAccentHex: '#F59E0B',
     dioramaImage: '/assets/vault-5e-diorama.png',
     dioramaAlt:
       'Isometric 3D torchlit subterranean 5E dragon vault diorama with cyan movement tiles, Paladin and Ranger Hero standees behind carved stone cover, Goblin Skirmisher and Red Dragon threat markers, and Core6 physical d6 HUD.',
     encounterTitle: 'Torchlit Dragon Vault Ambush',
     encounterBrief:
-      'Any unstructured 5E dungeon PDF is semantically translated into Core6 Threat Tiers, Physical/Mental pools, CT/DR armor, and deterministic Goblin AI—keeping your table rolling physical d6s with zero d20 math.',
-    recommendedXpBand: '20–60 XP (Converted Tier 1–2 Delve)',
+      'Drop in a classic 5E dungeon PDF and play tonight with zero prep. Core6 keeps the goblins, traps, and dragon tension while handling every enemy tactic and d6 roll at the table.',
+    recommendedXpBand: 'Tier 1–2 Delve (20–60 XP)',
     hero: {
       id: 'hero-sir-aldric',
       name: 'Sir Aldric',
@@ -239,7 +239,7 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
         x: 58,
         y: 56,
         state: 'ACTIVE_COMBAT',
-        summary: 'Active 3D XCOM Arena: Goblin Skirmishers & Vault Archer guarding the Red Wyrm hoard.',
+        summary: 'Active 3D Battlefield: Goblin Skirmishers & Vault Archer guarding the Red Wyrm hoard.',
       },
       {
         id: 'brazier-reliquary',
@@ -248,7 +248,7 @@ export const CARTRIDGES: Record<CartridgeId, CartridgeConfig> = {
         x: 78,
         y: 30,
         state: 'FOG_OF_WAR',
-        summary: 'Sealed chamber behind ancient masonry; 3D combat map stays dormant until breach.',
+        summary: 'Sealed chamber waiting in the dark until your party dares break the seal.',
       },
       {
         id: 'wyrm-hoard-alcove',

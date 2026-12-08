@@ -14,15 +14,15 @@ export const PricingAndManifesto: React.FC<PricingAndManifestoProps> = ({
         {/* Transparent Pricing Header */}
         <div className="max-w-3xl">
           <p className="font-tactical text-xs font-bold uppercase tracking-[0.26em] text-amber-400">
-            Transparent Table Pricing • Zero Subscriptions
+            Simple Table Pricing • No Subscriptions
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-wide text-slate-50 sm:text-4xl">
-            Free Forever Tactical Engine. Pay Only For Live Voice AI GM.
+            Play Free By Text. Add Live Voice Only When You Want It.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-            Core6 Quest is an interactive AI Game Master paired with a deterministic 3D tactical
-            boardgame played with physical d6 dice at your table. No monthly lock-in, no
-            per-seat fees for kids or friends, and zero paywall on Text AI GM play.
+            Build Heroes, load adventures, fight on the 3D battlefield, and play full campaigns with
+            Text AI GM mode completely free—with zero monthly fees and zero extra charges for family
+            or friends joining on their phones.
           </p>
         </div>
 
@@ -56,11 +56,11 @@ export const PricingAndManifesto: React.FC<PricingAndManifestoProps> = ({
 
               <ul className="mt-6 space-y-3 text-sm text-slate-200">
                 {[
-                  'Full Core6 combat engine, Hero CRUD & deterministic Enemy AI',
-                  'Zero-prep PDF upload & 5E -> Core6 Threat Tier conversion',
-                  'Global Exploration Map + combat-only rotatable 3D XCOM arena',
-                  'Multi-device sync + Tap-to-Discuss Text AI GM Drawer on every phone',
-                  'Printable CORE6 House Style Session Pack PDFs (zero leaked secrets)',
+                  'Create unlimited Heroes, build campaigns, and let bad guys run themselves',
+                  'Drop in Core6 modules or 5E adventure PDFs with instant setup',
+                  'Roam the exploration map & spin the 3D XCOM battlefield together',
+                  'Join from multiple phones with live synced boards & AI GM text chat',
+                  'Printable player handouts & maps with every GM secret safely hidden',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check
@@ -75,7 +75,7 @@ export const PricingAndManifesto: React.FC<PricingAndManifestoProps> = ({
 
             <div className="mt-7 border-t border-white/10 pt-5">
               <p className="font-mono text-xs text-slate-400">
-                Includes full LLM inference for module parsing and Text AI GM scene adjudication.
+                Full adventure parsing, 3D combat, and Text AI Game Master play included free.
               </p>
             </div>
           </article>
@@ -142,8 +142,8 @@ export const PricingAndManifesto: React.FC<PricingAndManifestoProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    Scale-to-zero Cloud Run backend in Sydney — zero idle server overhead when
-                    your table isn&apos;t playing.
+                    <strong className="text-white">Zero Idle Cost:</strong> Pay only while the AI GM
+                    is actively running your voice session—never when the app sits closed.
                   </span>
                 </li>
               </ul>
@@ -190,14 +190,14 @@ export const PricingAndManifesto: React.FC<PricingAndManifestoProps> = ({
             <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-[#06090F]/80 p-6 lg:col-span-4">
               <div>
                 <p className="font-tactical text-sm font-bold uppercase tracking-widest text-cyan-300">
-                  Phase 0 Concept Proof
+                  Play Tonight • Zero Prep
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-white">
-                  Zero-Prep Family Playtest
+                  Sit Down &amp; Play With Your Kids
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Test <em>Lumenos City: The Reset</em> or a converted 5E Vault encounter at your
-                  own table with guest mode and physical d6s.
+                  Reserve a spot in the upcoming guest playtest and test <em>Lumenos City</em> or a
+                  5E dungeon delve with your own d6 dice.
                 </p>
               </div>
 

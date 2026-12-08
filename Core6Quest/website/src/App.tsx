@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CartridgeSwitcher } from './components/CartridgeSwitcher';
 import { Core6BrandFooter } from './components/Core6BrandFooter';
 import { HostAudioArchitecture } from './components/HostAudioArchitecture';
+import { HowItPlaysSection } from './components/HowItPlaysSection';
 import { Navbar } from './components/Navbar';
 import { PlaytestModal } from './components/PlaytestModal';
 import { PricingAndManifesto } from './components/PricingAndManifesto';
@@ -56,6 +57,8 @@ export function App() {
           onOpenPlaytest={handleOpenPlaytest}
           onJumpToPreview={handleJumpToPreview}
         />
+
+        <HowItPlaysSection />
 
         <CartridgeSwitcher
           activeCartridgeId={activeCartridgeId}

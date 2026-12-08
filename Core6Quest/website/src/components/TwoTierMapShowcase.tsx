@@ -50,13 +50,13 @@ const STATE_META: Record<
     ringColor: '#10B981',
   },
   ACTIVE_COMBAT: {
-    label: 'ACTIVE COMBAT • 3D ARENA LIVE',
+    label: 'AMBUSH • 3D BATTLE LIVE',
     badgeClass: 'border-rose-400/50 bg-rose-500/20 text-rose-200',
     dotClass: 'bg-rose-500 border-rose-200',
     ringColor: '#EF4444',
   },
   FOG_OF_WAR: {
-    label: 'FOG OF WAR • 3D DORMANT',
+    label: 'UNEXPLORED • SECRETS HIDDEN',
     badgeClass: 'border-slate-500/40 bg-slate-800/80 text-slate-300',
     dotClass: 'bg-slate-600 border-slate-400',
     ringColor: '#64748B',
@@ -139,15 +139,15 @@ export const TwoTierMapShowcase: React.FC<TwoTierMapShowcaseProps> = ({ cartridg
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="font-tactical text-xs font-bold uppercase tracking-[0.26em] text-[var(--accent-cartridge,#38BDF8)]">
-            Two-Tier Spatial Engine • Zero Wasted GPU
+            No Cardboard Maps to Unpack
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-wide text-slate-50 sm:text-4xl">
-            Global Exploration Map Into Combat-Only 3D Arenas
+            Roam the World. Snap Straight Into 3D Combat.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-            Phones should never stall rendering empty stone hallways. Core6 Quest tracks party
-            progress on a lightweight SVG node graph with AI GM fog-of-war, then zooms straight
-            into a rotatable 3D XCOM-style tabletop arena the instant steel is drawn.
+            Travel room-to-room, alley-to-alley, or city-to-city while Core6 keeps hidden doors and
+            twists under fog-of-war. The moment combat sparks, everyone&apos;s phone zooms straight
+            into the same rotatable 3D XCOM battlefield—spinning cleanly on any phone or tablet.
           </p>
         </div>
 
@@ -161,10 +161,10 @@ export const TwoTierMapShowcase: React.FC<TwoTierMapShowcaseProps> = ({ cartridg
                 </span>
                 <div>
                   <h3 className="font-tactical text-lg font-bold uppercase tracking-wider text-white">
-                    Tier 1 — Global Exploration Graph
+                    1. Story &amp; World Map
                   </h3>
                   <p className="font-mono text-xs text-slate-400">
-                    {cartridge.title} • Click any node to inspect state
+                    {cartridge.title} • Tap any location to scout
                   </p>
                 </div>
               </div>
@@ -324,10 +324,10 @@ export const TwoTierMapShowcase: React.FC<TwoTierMapShowcaseProps> = ({ cartridg
                 <span>Scale: {selectedNode.tier} NODE</span>
                 <span>
                   {selectedNode.state === 'ACTIVE_COMBAT'
-                    ? '3D Arena JSON Loaded (coverObjects + spawnZones)'
+                    ? '3D Battle Map Live — Spin & Take Cover'
                     : selectedNode.state === 'FOG_OF_WAR'
-                      ? 'AI GM Secret Firewall Active • 0 KB 3D Mesh Loaded'
-                      : 'Exploration Cleared • Zero Combat Overhead'}
+                      ? 'Secrets Hidden Until Your Squad Arrives'
+                      : 'Area Cleared — Safe to Catch Your Breath'}
                 </span>
               </div>
             </div>
@@ -342,10 +342,10 @@ export const TwoTierMapShowcase: React.FC<TwoTierMapShowcaseProps> = ({ cartridg
                 </span>
                 <div>
                   <h3 className="font-tactical text-lg font-bold uppercase tracking-wider text-white">
-                    Tier 2 — Combat-Only 3D XCOM Arena
+                    2. Rotatable 3D Battle Arena
                   </h3>
                   <p className="font-mono text-xs text-slate-400">
-                    Three.js Standees • Mobile GPU Safe • WASD / Q / E / Touch
+                    Spin, Pan &amp; Zoom Like XCOM • Smooth on Any Phone
                   </p>
                 </div>
               </div>
@@ -454,15 +454,12 @@ export const TwoTierMapShowcase: React.FC<TwoTierMapShowcaseProps> = ({ cartridg
               <div className="sm:col-span-8">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
                   <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Why Combat-Only 3D JSON Matters</span>
+                  <span>Fast On Every Phone at the Table</span>
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-                  The ingestion engine compiles full Tiled-compatible 3D arenas (
-                  <code className="font-mono text-xs text-cyan-300">coverObjects</code>,{' '}
-                  <code className="font-mono text-xs text-cyan-300">elevation</code>,{' '}
-                  <code className="font-mono text-xs text-cyan-300">spawnZones</code>) strictly
-                  for combat nodes—keeping phone memory lean and touch pinch/rotate fluid at the
-                  dining table.
+                  3D battlefields spin up only when a fight breaks out—keeping older phones cool and
+                  pinch-to-rotate silky smooth while preserving full cover, elevation, and line of
+                  sight.
                 </p>
                 <div className="mt-2 flex items-center gap-2 font-mono text-[11px] text-slate-400">
                   <Eye className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
