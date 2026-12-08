@@ -199,12 +199,13 @@ Every enemy unit embeds an explicit JSON `aiProfile` executed deterministically 
 * **Cartridge Theme Swapping:** Loading a 5E dungeon module dynamically swaps the 3D arena shaders/skybox/standee art and exploration map styling to torchlit stone & arcane amber while keeping the exact same Core6 tactical HUD.
 * **Launch Website Proof (`/Volumes/Morgana/Dev/Core6/Core6Quest/website/`):**
   * **Inspiration:** AAA launch sites (*Baldur's Gate 3*, *XCOM 2*) built with **Modern Web Guidance** best practices.
-  * **Hero Centerpiece:** Dark rain-slicked Sydney Harbour night hero powered by custom Nano Banana key art derived from `hero_sydney_operative.jpg` and a **mouse-tracked volumetric flashlight spotlight reveal** (`@property` CSS variables + radial `mask-image` + accessible fallback + reduced-motion + pause toggle) evoking stealth and anticipation.
+  * **Hero Centerpiece:** Dark rain-slicked Sydney Harbour night hero powered by custom Nano Banana key art derived from `hero_sydney_operative.jpg` and a **mouse-tracked volumetric flashlight spotlight reveal** (`@property` CSS variables + radial `mask-image` + accessible fallback + reduced-motion + pause toggle) evoking stealth and anticipation. Primary hero CTAs scroll smoothly to interactive previews and open a **client-side early-access / playtest signup modal** (no backend required for local proof).
   * **Interactive Proof Sections:**
     1. **"One Engine. Infinite Cartridges." Live Switcher:** Toggle between *Lumenos City: The Reset* and *5E Dungeon Vault* (with custom Nano Banana 5E vault diorama art) to show asset/atmosphere swapping live.
     2. **Interactive Live Tactical Shot Preview:** Toggle Cover (`+1`/`+2 DC`), Flanking (`+1d6`), and Range Brackets (`+0`/`+1`/`+2 CT`) to compute `ROLL: Xd6 | NEED: DC Y+` and report physical d6 successes live.
     3. **Host Audio vs. Silent Client Architecture Diagram + Two-Tier Maps Showcase (Global Node Map -> Rotatable 3D XCOM Arena)**.
     4. **Transparent Pricing (`Free Base Game` vs. `US$0.30/min Live Voice TTS`) + "Tired Dad" Manifesto + Official Core6 System Ecosystem Footer**.
+  * **Detailed Execution Plan:** Tracked in [BUILD_PLAN.md](file:///Volumes/Morgana/Dev/Core6/Core6Quest/BUILD_PLAN.md).
 
 ---
 
