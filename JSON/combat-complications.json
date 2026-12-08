@@ -1,0 +1,23 @@
+{
+  "file_name": "bust_die.json",
+  "trigger": "A player overlooks clear opportunities to roleplay their Hero's Flaw or ignores it in a pivotal moment.",
+  "mechanic": "The GM gains a Bust Die. Can be expended later to represent bad luck or complications.",
+  "gm_expend_menu": [
+    {
+      "effect": "Introduce a Complication",
+      "rule": "Increase the difficulty of a single non-combat check by 1 (e.g., DC 2 becomes DC 3)."
+    },
+    {
+      "effect": "Increase the Danger",
+      "rule": "Increase the Combat Target (CT) of an attack against a single enemy by +1 for one round (e.g., CT 4 to CT 5)."
+    },
+    {
+      "effect": "Reinforce the Enemy",
+      "rule": "Grant a single enemy unit +1 DR for one round."
+    },
+    {
+      "effect": "A Twist of Fate",
+      "rule": "Force a single player to re-roll a successful die from a check they just made."
+    }
+  ]
+}

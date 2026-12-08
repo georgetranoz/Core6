@@ -1,0 +1,23 @@
+{
+  "name": "Iron Oath Westies",
+  "affiliation": "Pro-Aimee",
+  "territory": "Western Suburbs",
+  "resources": [
+    "Stolen military gear",
+    "Black-market combat stims",
+    "Supe muscle"
+  ],
+  "alignment": "Chaos",
+  "core_mechanics": {
+    "justice_system": "Public maiming, brutal combat trials, and executions",
+    "leadership_structure": "Feudalism / Warlord dominance"
+  },
+  "stat_block": {},
+  "unique_abilities": [],
+  "lore_tags": [
+    "Bikie gang",
+    "Ruthless",
+    "Zero tolerance",
+    "Territorial"
+  ]
+}

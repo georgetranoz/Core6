@@ -1,0 +1,23 @@
+{
+  "name": "Highlanders",
+  "affiliation": "Pro-Aimee",
+  "territory": "Southern Suburbs (New Scotia)",
+  "resources": [
+    "Private military army",
+    "Black market military tech",
+    "Anti-supernatural weaponry (Silver, UV)"
+  ],
+  "alignment": "Order",
+  "core_mechanics": {
+    "pack_hierarchy": "Strict militaristic structure driven by werewolf pack dynamics",
+    "border_control": "Highly organized border crossings into territory"
+  },
+  "stat_block": {},
+  "unique_abilities": [],
+  "lore_tags": [
+    "Nation-builders",
+    "Secret crusade",
+    "Scots descendants",
+    "Fanatical"
+  ]
+}

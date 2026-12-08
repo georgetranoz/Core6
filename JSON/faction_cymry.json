@@ -1,0 +1,22 @@
+{
+  "name": "Cymry",
+  "affiliation": "Anti-Aimee",
+  "territory": "Northern Suburbs",
+  "resources": [
+    "Floppy net (air-gapped PC network)",
+    "Flash drive runners",
+    "Tech experts (former Excoms)"
+  ],
+  "alignment": "Order",
+  "core_mechanics": {
+    "information_security": "Operates entirely off-grid via physical data runners to evade AI surveillance"
+  },
+  "stat_block": {},
+  "unique_abilities": [],
+  "lore_tags": [
+    "Welsh nationalists",
+    "Pro-democracy",
+    "Freedom fighters",
+    "Working-class"
+  ]
+}

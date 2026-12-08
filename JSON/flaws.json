@@ -1,0 +1,107 @@
+{
+  "flaws": [
+    {
+      "name": "ExCom",
+      "category": "Social / World",
+      "effect": "Digitally excommunicated. Cannot use the Aladdin Network, public transport, or public infrastructure. May not play as a Lumenari.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Hunted",
+      "category": "Narrative",
+      "effect": "Actively hunted by a powerful enemy (corporation, gang, or jilted benefactor).",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Phototoxicity",
+      "category": "Vulnerability",
+      "effect": "In conditions of bright light or after flash exposure, suffer a -2 die penalty to ALL rolls (Physical, Mental, and Social) for a short duration.",
+      "xp_bonus": 20
+    },
+    {
+      "name": "Blood Dependency",
+      "category": "Vulnerability",
+      "effect": "If not satiated with blood, suffer a -1 die penalty to all CT and DC rolls until the need is met.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Lycanthropy",
+      "category": "Operational",
+      "effect": "At session start, roll 1d6. On a 1, it is a full moon. During encounters, must pass a Mental DC 1 check (4+) or enter uncontrollable rage and attack. GM may increase DC for intense situations.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Material Bane (Silver/Cold Iron)",
+      "category": "Vulnerability",
+      "effect": "Take +2 damage from attacks made with weapons primarily composed of the bane material.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Short Fuse",
+      "category": "Psychological",
+      "effect": "When provoked, must make a DC 2 Mental check or give in to rage and urges.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "The Draining Form",
+      "category": "Operational",
+      "effect": "Must spend time in privacy to rest in true shadow form AND actively feed on intense emotion once per session. Failure results in a persistent -1 die penalty to all rolls until satisfied.",
+      "xp_bonus": 10
+    },
+    {
+      "name": "Fear of Exposure",
+      "category": "Psychological",
+      "effect": "Must make a Mental DC 2 check to willingly engage in physical violence. On failure, must attempt to de-escalate, manipulate, bribe, or flee.",
+      "xp_bonus": 20
+    },
+    {
+      "name": "Tech Hex",
+      "category": "Operational",
+      "effect": "Advanced tech goes haywire nearby. In high-tech areas, must make a Mental DC 2 check or become combat ineffective until exiting.",
+      "xp_bonus": 10
+    }
+  ],
+  "morale_dcs": {
+    "above_25_percent_hp": 1,
+    "below_25_percent_hp": 2
+  },
+  "hunger_states": [
+    {
+      "level_threshold": 4,
+      "state_name": "Fatigued",
+      "penalty": "target.dice_pool -= 1"
+    },
+    {
+      "level_threshold": 2,
+      "state_name": "Desperate",
+      "penalty": "target.dice_pool -= 1 and requires Mental/Social DC 1 to hold composure, DC 2 to avoid frenzy"
+    },
+    {
+      "level_threshold": 0,
+      "state_name": "Catastrophic",
+      "penalty": "Loss of control. Collapse, feral transformation, or psychic breakdown."
+    }
+  ],
+  "veil_breach_levels": [
+    {
+      "severity_range": "1-3",
+      "description": "Whispers",
+      "consequence": "Creates ghost stories and urban legends."
+    },
+    {
+      "severity_range": "4-6",
+      "description": "Making Waves",
+      "consequence": "Coordinated cover-up by local authorities required. Scrutiny increases."
+    },
+    {
+      "severity_range": "7-9",
+      "description": "Ringing the Alarm Bell",
+      "consequence": "Intervention. Professional investigators and dedicated enforcers deployed. Rival teams interfere."
+    },
+    {
+      "severity_range": "10",
+      "description": "The Veil Shatters",
+      "consequence": "Containment. Black-ops cleanup squads deployed with shoot-to-kill orders. World-changing event."
+    }
+  ]
+}

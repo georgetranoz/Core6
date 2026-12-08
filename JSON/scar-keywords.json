@@ -1,0 +1,14 @@
+{
+  "file_name": "keywords_scars.json",
+  "mechanics": {
+    "definition": "Narrative scars or titles of renown earned through achievements (e.g., 'Hero of Hog's Alley'). Written on the Hero Sheet.",
+    "the_boon": {
+      "type": "Mechanical Benefit",
+      "effect": "When relevant to a non-combat DC check, gain a +1 situational bonus die (e.g., Social checks with locals if you are their Hero)."
+    },
+    "the_burden": {
+      "type": "Narrative Consequence",
+      "effect": "Serves as a prompt for future adventures and 'The Next Thread'. Represents the fallout or enemies made (e.g., rival gangs moving into a power vacuum)."
+    }
+  }
+}

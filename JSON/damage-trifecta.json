@@ -1,0 +1,16 @@
+{
+  "file_name": "damage_trifecta.json",
+  "mechanics": {
+    "description": "Optional advanced rule replacing Unified Damage. Damage comes in three distinct types to prevent 'unkillable tanks'.",
+    "damage_types": ["Physical", "Mental", "Social"]
+  },
+  "dodge_trifecta": {
+    "base_effect": "First time taking Dodge, choose one damage type (Physical, Mental, or Social) to gain +1 CT against.",
+    "upgrades": "Each upgrade increases the bonus for an existing type or adds +1 CT to a new damage type."
+  },
+  "toughness_trifecta": {
+    "base_effect": "Replaces per-round pool with flat damage reduction applied to every incoming hit.",
+    "first_point": "DR 1 is Universal (applies to Physical, Mental, and Social damage).",
+    "upgrades": "Each upgrade adds permanent +1 DR, but must be assigned to a specific damage type (Physical, Mental, or Social)."
+  }
+}

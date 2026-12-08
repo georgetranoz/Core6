@@ -1,0 +1,74 @@
+{
+  "file_name": "combat_mechanics.json",
+  "base_ct": 4,
+  "actions": {
+    "starting_ap": 2,
+    "major_ap_cost": 1,
+    "minor_ap_cost": 1,
+    "max_major_per_round": 1,
+    "reactions_per_round": 1,
+    "free_actions": "unlimited (within reason)"
+  },
+  "combat_reset": {
+    "default": "Full reset at end of combat. HP restored to max. AP and Disciplines refreshed. Status effects cleared.",
+    "optional_combat_fatigue": "Heroes recover only a portion of HP or suffer cumulative dice penalties until properly rested."
+  },
+  "optional_rules": {
+    "active_defence": {
+      "cost": "1 Major AP",
+      "effect": "Gain +1 to CT defence against all attacks until start of next turn."
+    },
+    "attack_of_opportunity": {
+      "trigger": "Enemy voluntarily moves away from adjacent square.",
+      "effect": "1 Free melee attack as a reaction.",
+      "limit": "1 per round"
+    },
+    "disarm": {
+      "cost": "1 Major AP",
+      "resolution": "Physical vs Physical + 1 CT. Successes needed = Defender's Physical Stat.",
+      "effect": "Target drops item, cannot use associated Disciplines until retrieved."
+    },
+    "disengage": {
+      "cost": "1 Major AP",
+      "effect": "Move away without provoking Attacks of Opportunity."
+    },
+    "distract": {
+      "cost": "1 Major AP",
+      "effect": "Target suffers -1 to universal CT Defence for one round."
+    },
+    "flanking": {
+      "requirement": "Two allies on opposite sides/corners of enemy.",
+      "effect": "Gain +1 situational bonus die on melee attacks."
+    },
+    "grappling": {
+      "cost": "1 Major AP",
+      "initiation": "Physical vs Physical + 2 CT (max 6). 1 success = Prone, 2+ successes = Grappled.",
+      "escape": "1 Major AP. Physical vs Grappler Physical + 1 CT. Needs 2+ successes."
+    },
+    "ready_action_overwatch": {
+      "cost": "1 AP",
+      "effect": "Declare trigger and action. Interrupts turn when trigger occurs."
+    },
+    "rush": {
+      "cost": "1 Major AP",
+      "resolution": "Physical vs target Physical + 1 CT.",
+      "effect": "Push target 1 square away per success."
+    },
+    "shooting_into_combat": {
+      "effect": "Ranged attacks against an enemy adjacent to an ally suffer +1 CT."
+    },
+    "critical_system": {
+      "critical_hit": "Roll two or more natural 6s. Grants Overwhelming Damage, Stunning Blow, Cleave, or Epic Die.",
+      "critical_fumble": "Roll all 1s on 2+ dice. Attack misses. GM triggers Friendly Fire, Prone, Weapon Failure, or Shattered Confidence."
+    },
+    "range_brackets": {
+      "short": "1-4 squares (0 modifier)",
+      "medium": "5-8 squares (+1 CT)",
+      "long": "9-12 squares (+2 CT)"
+    },
+    "situational_bonus_cap": {
+      "max_bonus": "+3 dice from all combined sources.",
+      "expertise_exception": "A single highly upgraded discipline can exceed +3, but cannot be combined with other bonuses."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "file_name": "narrative_mechanics.json",
+  "the_next_thread": {
+    "description": "Collaborative storytelling tool inviting players to guide future adventures based on Hero's background or mission fallout.",
+    "prompts": [
+      "Delve into Your Hero's Blueprint (Nemesis, Flaw, Origin Story)",
+      "Address Your 'Keywords' (unresolved consequences)",
+      "Revisit Lingering Fallout (unanswered questions from recent adventure)",
+      "Write a 'Letter Home' (Hero's perspective on immediate goals/hopes)"
+    ],
+    "reward": "Providing an insightful Next Thread awards an Epic Die at the start of the next session."
+  },
+  "epic_die_flourishes": {
+    "mechanic": "Expend an Epic Die to trigger a Narrative Flourish instead of boosting a roll. Must be used to help an ally.",
+    "flourish_menu": [
+      {
+        "name": "Slow-Motion Moment",
+        "effect": "Ally gains one automatic success on current action OR rolls an additional +2d6 for that action."
+      },
+      {
+        "name": "Villain Monologue",
+        "effect": "All allied Heroes (except speaker) gain +2d6 to a quick Mental/Social check OR perform one subtle minor action with automatic success."
+      },
+      {
+        "name": "The Unflinching Walk",
+        "effect": "Enemies targeting the benefiting Hero suffer -1 dice on attacks for the round. Benefiting Hero may immediately move without provoking Attacks of Opportunity."
+      },
+      {
+        "name": "Environmental Moment",
+        "effect": "Knock down/hinder one enemy adjacent to prop OR grant ally +2d6 to next action using the prop OR reveal hidden clue/pathway via automatic success."
+      },
+      {
+        "name": "Flash of Insight",
+        "effect": "Ally gains automatic success on story-critical non-combat DC check OR a critical enemy weakness is revealed (all Heroes get +1d6 to first action exploiting it)."
+      },
+      {
+        "name": "Lucky Break / Near Miss",
+        "effect": "Completely negate/reduce a trap, hazard, or enemy attack targeting a single ally. If reduced, halve incoming damage OR grant ally +2d6 to resist/dodge/endure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "file_name": "consumables.json",
+  "mechanics": {
+    "action_cost": "1 Minor Action (can be used alongside a Major Action in the same turn)",
+    "acquisition": "Purchased with Influence between missions"
+  },
+  "healing_and_defensive": {
+    "Trauma Kit": {"influence_cost": 3, "effect": "Restore 2 HP. Revived Hero is Shaken next round, needs Minor Action to stand."},
+    "Advanced Trauma Kit": {"influence_cost": 3, "effect": "Restore 4 HP. Revived Hero is Shaken next round, needs Minor Action to stand."},
+    "Advanced Trauma Level 2 Kit": {"influence_cost": 6, "effect": "Restore 6 HP. Revived Hero is Shaken next round, needs Minor Action to stand."},
+    "Purge System": {"influence_cost": 3, "effect": "End one ongoing negative effect (Bleeding, Poison, Shaken)."},
+    "Combat Stimulant": {"influence_cost": 3, "effect": "Gain DR 1 for one round (stacks with Toughness)."},
+    "Advanced Combat Stimulant": {"influence_cost": 6, "effect": "Gain DR 1 for the next combat (stacks with Toughness)."},
+    "Reflex Booster": {"influence_cost": 3, "effect": "Increase CT against incoming ranged attacks by +1 for next round (stacks with Dodge)."},
+    "Advanced Reflex Booster": {"influence_cost": 6, "effect": "Increase CT against incoming ranged attacks by +1 for next combat (stacks with Dodge)."},
+    "Revival Kit": {"influence_cost": 3, "effect": "Instantly revive downed teammate to 1 HP, clear one negative condition, grant free Minor Action."},
+    "Revival Level 2 Kit": {"influence_cost": 3, "effect": "Instantly revive downed teammate to 1 HP, clear one negative condition, grant free Minor Action."}
+  },
+  "offensive_boosts": {
+    "Targeting Aid": {"influence_cost": 3, "effect": "Next ranged attack this turn is -1 CT (stacks with Accuracy)."},
+    "Advanced Targeting Aid": {"influence_cost": 6, "effect": "Ranged attacks this combat are -1 CT (stacks with Accuracy)."},
+    "Volatile Concoction": {"influence_cost": 3, "effect": "Next ranged/melee attack this turn deals +1 damage on EACH successful die roll."},
+    "Focus Charm": {"influence_cost": 2, "effect": "Next Taunt or Terrorise check this turn gains +1 die."}
+  },
+  "utility_and_skill": {
+    "Focus Serum": {"influence_cost": 1, "effect": "Gain +1 die on next non-combat skill check this turn."},
+    "Focus Serum 2": {"influence_cost": 3, "effect": "Gain +2 die on next non-combat skill check this turn."},
+    "Focus Serum 3": {"influence_cost": 5, "effect": "Gain +3 die on next non-combat skill check this turn."},
+    "Instant Cover": {"influence_cost": 2, "effect": "Create temporary cover in adjacent empty square (+1 CT vs ranged)."},
+    "All-Terrain Grips": {"influence_cost": 2, "effect": "Move up vertical surfaces for this turn/scene (Wall Crawler effect)."}
+  },
+  "psycho_physical_enhancers": {
+    "Adrenaline Surge": {"influence_cost": 2, "effect": "Immediately gain one additional Minor Action this turn."},
+    "Omen Charm": {"influence_cost": 2, "effect": "Force a single enemy to re-roll each successful attack die just rolled against you."},
+    "Stamina Draught": {"influence_cost": 3, "effect": "Refresh one 'once per combat' Physical Discipline for a second use."}
+  }
+}

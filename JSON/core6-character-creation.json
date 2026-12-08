@@ -1,0 +1,38 @@
+{
+  "file_name": "character_creation.json",
+  "starting_attributes": {
+    "stat_array": [3, 2, 2],
+    "hp": 5,
+    "ap": 2,
+    "move": 4,
+    "luck_tokens": 3
+  },
+  "disciplines": {
+    "starting_free_disciplines": 2,
+    "max_standard_slots": 4,
+    "attunement_slots": 1
+  },
+  "milestones": {
+    "unlock_5th_discipline_slot": 100,
+    "unlock_2nd_attunement_slot": 100,
+    "unlock_ascendant_discipline": 200,
+    "unlock_2nd_ascendant_slot": 400
+  },
+  "xp_costs": {
+    "hp": "5 XP per +1 HP",
+    "primary_stat_increase": "New Level x 10 XP",
+    "secondary_stat_increase": "New Level x 5 XP",
+    "new_discipline_base": 10,
+    "discipline_upgrade_level_2": 20,
+    "discipline_upgrade_level_3": 30,
+    "discipline_upgrade_level_4": 40,
+    "discipline_upgrade_level_5": 50,
+    "ascendant_discipline_base": 20,
+    "ascendant_upgrade_level_2": 30,
+    "ascendant_upgrade_level_3": 40,
+    "pushing_past_discipline_limits": {
+      "6th_discipline": "2x normal XP costs",
+      "7th_discipline": "3x normal XP costs"
+    }
+  }
+}

@@ -14,6 +14,7 @@ Core6 Quest pairs an interactive server-side AI Game Master with a deterministic
 - `CORE6_QUEST_MASTER_SPEC.md` — Complete v2.0 build requirements, Drive/local asset map, acceptance gates (W, A–F), and cold-start Swarm Playbook.
 - `BUILD_PLAN.md` — Step-by-step Phase 0–6 roadmap, worker dependencies, exit gates, and governance rules.
 - `assets/reference/` — Official Core6 Quest logos, Lumenos City tactical reference scenes, and approved 3D isometric board concept.
+- `docs-and-kit/` — Golden Test Module (`Module 1 - The Reset.pdf`), Core6 canon docs (`Core6 Hero's Handbook v18.docx`, `Core6 GM Guide.pdf`, `Core6 Adventures - Latest`), official Hero Sheet, GM Encounter Cheat, Quick Start Guide, Adventurer's Log, and Level 0 / standard Pre-Gen Hero PDFs.
 - `website/` — Local AAA launch website concept proof (dark Sydney stealth flashlight hero, cartridge switcher, live tactical shot preview).
 
 ## Governance Rules

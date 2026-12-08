@@ -1,0 +1,62 @@
+{
+  "file_name": "attrition_mechanics.json",
+  "fear_and_morale": {
+    "fear_check_dcs": {
+      "minor_scare": "DC 1",
+      "terrifying_moment": "DC 2",
+      "sanity_shattering": "DC 3"
+    },
+    "morale_check_dcs": {
+      "above_25_percent_hp": "DC 1",
+      "below_25_percent_hp": "DC 2"
+    },
+    "conditions": {
+      "failed_check": "Shaken (-1 die to attack/skill rolls).",
+      "failed_rally_while_shaken": "Broken / Routed (Must flee or removed from combat)."
+    },
+    "rallying": "Mental Check matching the current HP DC at the start of turn to remove Shaken."
+  },
+  "corruption": {
+    "check": "Mental or Social DC set by GM. Failure adds +1 Corruption Level.",
+    "level_effects": {
+      "level_1_to_2": "Manageable. Requires dedicated in-game rest time to reduce.",
+      "level_3_plus": "Suffer -1 die penalty to all rolls. Penalty increases by -1 per additional level. Requires professional/narrative intervention to heal."
+    }
+  },
+  "hunger_mana_blood": {
+    "max_level": "Base 6. Can be increased via XP (10XP for 7th point, 20XP for 8th point, etc.).",
+    "drain_triggers": [
+      "Passive drain (1 per day/week/hours)",
+      "Strain of combat (1 per encounter)",
+      "Activating supernatural disciplines",
+      "Narrative costs (grievous wounds, rituals)"
+    ],
+    "hunger_states": [
+      {
+        "threshold": 4,
+        "state": "Fatigued",
+        "effect": "Suffer a -1 die penalty to all dice rolls."
+      },
+      {
+        "threshold": 2,
+        "state": "Desperate",
+        "effect": "Persisting -1 die penalty. Requires DC 1 check to hold composure, DC 2 to avoid frenzy."
+      },
+      {
+        "threshold": 0,
+        "state": "Catastrophic",
+        "effect": "Loss of control. Collapse, feral transformation, or psychic breakdown."
+      }
+    ],
+    "replenishing": {
+      "rest": "+4 HL after 24 hours of light activity.",
+      "consumables": "+2 to +3 HL instantly.",
+      "environment_node": "+2 to +3 HL per day connected (Requires Mental DC).",
+      "active_siphoning": {
+        "animals": "+1 to +3 HL.",
+        "humans_minor": "+2 HL.",
+        "humans_reckless": "+4 or more HL (Triggers Veil Breach, Corruption checks)."
+      }
+    }
+  }
+}

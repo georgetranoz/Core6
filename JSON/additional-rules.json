@@ -1,0 +1,50 @@
+{
+  "file_name": "downed_states.json",
+  "optional_rule_mostly_dead": {
+    "trigger": "Hero reduced to 0 HP.",
+    "state": "Spirit",
+    "mechanics": [
+      "Cannot be targeted, damaged, or physically interact.",
+      "No HP or standard AP.",
+      "Gains 1 Spirit AP per turn.",
+      "Restores to full HP at end of combat reset."
+    ],
+    "spirit_action_menus": {
+      "physical_highest": {
+        "menu_name": "Poltergeist Menu",
+        "action": "Ghostly Precision",
+        "effect": "Help an ally land a more precise strike, giving an extra 1 damage against an enemy struck."
+      },
+      "mental_highest": {
+        "menu_name": "Spectral Insight Menu",
+        "action": "Whispers of Warning",
+        "effect": "Next enemy to attack a chosen ally does so with a +1 CT penalty for that single attack."
+      },
+      "social_highest": {
+        "menu_name": "Lingering Presence Menu",
+        "action": "Unnerving Apparition",
+        "effect": "Target enemy's defensive CT is reduced by 1 (e.g., 4+ to 3+) until start of next turn."
+      }
+    }
+  },
+  "optional_rule_revival_protocol": {
+    "trigger": "Hero reduced to 0 HP (if Mostly Dead module is disabled).",
+    "state": "Downed",
+    "mechanics": [
+      "Collapses in place.",
+      "Cannot take actions except crawl 1 square per turn.",
+      "Cannot be targeted by enemy attacks."
+    ],
+    "revive_action": {
+      "cost": "1 Major Action",
+      "requirements": "Adjacent ally",
+      "check": "Roll reviver's highest Stat pool vs DC [Number of adjacent Heroes + 1].",
+      "success_effect": "Downed Hero returns to fight with 1 HP, may act next turn, Shaken for one round. May add remaining Luck Dice pool for extra HP.",
+      "failure_effect": "Hero remains Downed."
+    },
+    "epic_die_revive": {
+      "cost": "1 Epic Die",
+      "effect": "Any Hero revives Downed Hero. Returns with 1 HP, acts next turn, Shaken for one round. May add remaining Luck Dice pool for extra HP."
+    }
+  }
+}

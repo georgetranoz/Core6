@@ -1,0 +1,22 @@
+{
+  "name": "Bondi Bogans",
+  "affiliation": "Anti-Aimee",
+  "territory": "Eastern Suburbs",
+  "resources": [
+    "Untaxed alcohol and tobacco",
+    "Smuggling logistics",
+    "Underground breweries"
+  ],
+  "alignment": "Chaos",
+  "core_mechanics": {
+    "shadow_economy": "Protects and employs Excoms in exchange for illicit trade operations"
+  },
+  "stat_block": {},
+  "unique_abilities": [],
+  "lore_tags": [
+    "Anti-prohibition",
+    "Civil liberties",
+    "Surfers",
+    "Secretly backed by Old Blood"
+  ]
+}

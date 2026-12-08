@@ -1,0 +1,114 @@
+{
+  "file_name": "flaws.json",
+  "rules": {
+    "max_flaws_at_creation": 2,
+    "standard_xp_bonus": 10,
+    "severe_xp_bonus": "20 to 30 (GM Discretion)"
+  },
+  "roleplay_mechanics": {
+    "lean_into_flaw": "Earns an Epic Die from the GM.",
+    "ignore_flaw": "Grants the GM a Bust Die (can increase DCs, CTs, enemy DR, or force re-rolls)."
+  },
+  "flaw_list": [
+    {
+      "name": "Energy Weakness",
+      "type": "Vulnerability",
+      "effect": "Take +2 damage from one specific energy type."
+    },
+    {
+      "name": "Material Bane",
+      "type": "Vulnerability",
+      "effect": "Take +2 damage from attacks made with a specific substance (e.g., silver)."
+    },
+    {
+      "name": "Light Sensitivity",
+      "type": "Vulnerability",
+      "effect": "In bright light, suffer -1 die penalty to Mental-based rolls."
+    },
+    {
+      "name": "Phototoxicity",
+      "type": "Vulnerability",
+      "effect": "In bright light, suffer -2 die penalty to ALL rolls. (Worth 20XP)"
+    },
+    {
+      "name": "Blood/Substance Dependency",
+      "type": "Vulnerability",
+      "effect": "If not satiated, suffer -1 die penalty to all CT and DC rolls."
+    },
+    {
+      "name": "Haunted Past",
+      "type": "Psychological",
+      "effect": "Triggers cause loss of 1 die on all rolls for the scene."
+    },
+    {
+      "name": "Code of Honour",
+      "type": "Psychological",
+      "effect": "Breaking code causes -1 die penalty to Mental/Social rolls for 3 scenes."
+    },
+    {
+      "name": "Fear of Failure",
+      "type": "Psychological",
+      "effect": "Significant mission failure causes -1 die on all rolls next combat."
+    },
+    {
+      "name": "Obsession",
+      "type": "Psychological",
+      "effect": "If blocked from goal, must pass DC 2 Mental check or act recklessly."
+    },
+    {
+      "name": "Short Fuse",
+      "type": "Psychological",
+      "effect": "When provoked, must make DC 2 Mental check or give in to rage."
+    },
+    {
+      "name": "Split Personality",
+      "type": "Psychological",
+      "effect": "High stress triggers 1d6 roll. On a 1, alternate personality takes control."
+    },
+    {
+      "name": "Old Injury",
+      "type": "Operational",
+      "effect": "Using primary attack type more than once a turn imposes -1 die penalty on subsequent uses."
+    },
+    {
+      "name": "Beacon Signature",
+      "type": "Operational",
+      "effect": "Unusually easy to track. Enemies track as if events occurred one scene more recently."
+    },
+    {
+      "name": "Unstable Mutation/Power Fluctuation",
+      "type": "Operational",
+      "effect": "Once per mission, GM rolls 1d6. On a 1, activated Discipline fails or backfires."
+    },
+    {
+      "name": "Lycanthropy",
+      "type": "Operational",
+      "effect": "At session start, roll 1d6. On a 1, full moon. During encounters, pass Mental DC 1 or enter uncontrollable rage."
+    },
+    {
+      "name": "Wanted by Authorities",
+      "type": "Social",
+      "effect": "Cannot easily use public resources or checkpoints without risk of detainment."
+    },
+    {
+      "name": "Cultist Ties/Dark Secret",
+      "type": "Social",
+      "effect": "Suffer -1 die to Social rolls with groups opposing your past."
+    },
+    {
+      "name": "Secret Identity Risk",
+      "type": "Social",
+      "effect": "Must pass DC 2 Social check when cover might be compromised."
+    },
+    {
+      "name": "Tabloid Target",
+      "type": "Social",
+      "effect": "If spotted in public, GM adds a new complication to the scene."
+    },
+    {
+      "name": "Bound Pact/Geas",
+      "type": "Social",
+      "effect": "GM can force Hero to undertake a specific, burdensome task."
+    }
+  ]
+}

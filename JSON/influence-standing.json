@@ -1,0 +1,66 @@
+{
+  "file_name": "influence_and_standing.json",
+  "economy_type": "Social Capital / Favours",
+  "tracks": [
+    "Public Influence",
+    "Underworld Influence"
+  ],
+  "earning_scales": [
+    {"result_type": "Minor Good Turn", "public": "+1 to +2", "underworld": "+1 to +2"},
+    {"result_type": "Clean Win", "public": "+3 to +5", "underworld": "+3 to +6"},
+    {"result_type": "Major Victory", "public": "+6 to +10", "underworld": "+8 to +12"},
+    {"result_type": "Crisis Averted", "public": "+10 to +14", "underworld": "+10 to +15"},
+    {"result_type": "Campaign-Shaping", "public": "+15 to +20", "underworld": "+15 to +20"}
+  ],
+  "negative_standing_tiers": [
+    {"tier": "Hated", "influence_range": "-1 to -5", "effects": "Prices tripled, services refused, minor gangs attack."},
+    {"tier": "Hunted", "influence_range": "-6 to -10", "effects": "Bounties placed, assassins target you, actively pursued."},
+    {"tier": "Kill on Sight", "influence_range": "-11 or lower", "effects": "Declared enemy, elite squads dispatched, entering territory is death."}
+  ],
+  "spending_scales": [
+    {"tier": "Incidental", "cost": "1-2", "outcome": "Greased wheels, minor DC shift (-1), small favour."},
+    {"tier": "Operational", "cost": "3-5", "outcome": "Access granted, hidden route, short legal cover."},
+    {"tier": "Tactical", "cost": "5-8", "outcome": "Backup unit arrives, specialist intervention, public endorsement."},
+    {"tier": "Strategic", "cost": "9-12", "outcome": "City-wide alert gets reprioritised; major narrative gate opens."},
+    {"tier": "Exceptional", "cost": "13-20", "outcome": "Full pardon for incident, emergency evacuation corridor, treaty-level introductions."}
+  ],
+  "spend_menu": {
+    "pre_mission_and_access": {
+      "Greased Wheels": {"cost": "1-2 Influence", "effect": "Reduce a single non-combat DC by 1 for one scene."},
+      "Permits & Access": {"cost": "2 Influence", "effect": "Ignore one checkpoint, curfew, or standard security scan."},
+      "Hidden Route": {"cost": "2 Underworld", "effect": "Untraceable entry, ignore first point of Heat."},
+      "Information Broker": {"cost": "3 Public", "effect": "Disable one map-wide security system."},
+      "Saboteur": {"cost": "3 Underworld", "effect": "Trigger a blackout for 3 rounds."},
+      "Inside Man": {"cost": "3 Underworld", "effect": "Plant an ally in one scene to open door/delay patrol."},
+      "Open Door": {"cost": "3-5 Influence", "effect": "Immediate access to restricted area."},
+      "Official Sanction": {"cost": "5-8 Public", "effect": "Named official vouches for you, granting access/escort."}
+    },
+    "reinforcements_and_resources": {
+      "Emergency Medic": {"cost": "3 Public", "effect": "Medevac call to stabilize Hero from 0 HP to 1 HP."},
+      "Specialist on Retainer": {"cost": "4-7 Influence", "effect": "Temporary help of forensic tech, cryptographer, etc."},
+      "Discreet Medic": {"cost": "4-7 Influence", "effect": "Life-saving medical care with no questions asked."},
+      "Local Patrol": {"cost": "5 Public", "effect": "Call in a diversion, remove one enemy encounter group."},
+      "Hired Muscle": {"cost": "8 Underworld", "effect": "Temporary ally (100XP pre-Gen Hero) for one mission."},
+      "Weapons Cache": {"cost": "8 Underworld", "effect": "Access to specialized military-grade weapons for mission."},
+      "Run Interference": {"cost": "5-10 Influence", "effect": "Friendly forces delay pursuers/legal action."}
+    },
+    "in_mission_and_post_mission_services": {
+      "Show of Authority": {"cost": "3 Public", "effect": "Auto-succeed Social check to de-escalate civilians/guards."},
+      "Intimidating Display": {"cost": "3 Underworld", "effect": "Auto-succeed Intimidate check against a mook pack."},
+      "Paying the Bounty": {"cost": "2 Underworld", "effect": "Cancel Blowback effect of a bounty."},
+      "Emergency Services": {"cost": "2 Public", "effect": "Trigger pre-arranged crisis response (decoy/distraction)."},
+      "Public Endorsement": {"cost": "2 Public", "effect": "Cancel future Public Influence penalty from mission."},
+      "Political Favor": {"cost": "2 Public", "effect": "Cancel active negative consequence (legal injunction/suit)."},
+      "Counter-Intelligence": {"cost": "2 Underworld", "effect": "Cancel one enemy reinforcement call/alarm/tracker ping."},
+      "Lowering the Heat": {"cost": "2 Underworld", "effect": "Clear 1 point of Heat your squad accumulated."},
+      "The Cleaners": {"cost": "2 Underworld", "effect": "Scrub a crime scene, preventing future Heat event."},
+      "Spin Doctors": {"cost": "3-6 Public", "effect": "Reduce/erase Public Influence losses and public fallout."}
+    },
+    "assets_and_shelter": {
+      "Borrowed Gear": {"cost": "2-4 Influence", "effect": "Acquire non-combat utility items for one operation."},
+      "Safehouse Network": {"cost": "2 Influence", "effect": "Designate one extraction point/stash location as 'cold'."},
+      "Clearance Code": {"cost": "3-6 Influence", "effect": "One-shot authorization to bypass single security layer."},
+      "Sanctuary": {"cost": "3-6 Influence", "effect": "Secure safehouse for rest, recovery, and planning."}
+    }
+  }
+}
