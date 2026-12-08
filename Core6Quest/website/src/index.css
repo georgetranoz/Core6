@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --inner-size {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 140px;
+}
+
+@property --outer-size {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 340px;
+}
+
+:root {
+  --surface-obsidian: #06090f;
+  --surface-elevated: #0b111b;
+  --surface-panel: #121b2b;
+  --accent-cartridge: #38bdf8;
+  --accent-cartridge-rgb: 56, 189, 248;
+  --accent-secondary: #22d3ee;
+  --accent-contrast-text: #06090f;
+  --cartridge-glow: rgba(56, 189, 248, 0.22);
+  --cartridge-border: rgba(56, 189, 248, 0.38);
+  color-scheme: dark;
+}
+
+[data-cartridge='lumenos-reset'] {
+  --accent-cartridge: #38bdf8;
+  --accent-cartridge-rgb: 56, 189, 248;
+  --accent-secondary: #22d3ee;
+  --accent-contrast-text: #06090f;
+  --cartridge-glow: rgba(56, 189, 248, 0.22);
+  --cartridge-border: rgba(56, 189, 248, 0.38);
+}
+
+[data-cartridge='vault-5e'] {
+  --accent-cartridge: #f59e0b;
+  --accent-cartridge-rgb: 245, 158, 11;
+  --accent-secondary: #fb923c;
+  --accent-contrast-text: #06090f;
+  --cartridge-glow: rgba(245, 158, 11, 0.22);
+  --cartridge-border: rgba(245, 158, 11, 0.42);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-obsidian);
+    color: #f1f5f9;
+  }
+
+  body {
+    background-color: var(--surface-obsidian);
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-cartridge, #38bdf8);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Stealth Flashlight Reveal Layer */
+.stealth-hero-stage {
+  --mouse-x: 68%;
+  --mouse-y: 44%;
+  --inner-size: 140px;
+  --outer-size: 340px;
+}
+
+.stealth-hero-stage[data-pointer-active='true'] {
+  --inner-size: 185px;
+  --outer-size: 420px;
+}
+
+.stealth-hero-stage[data-pointer-pressed='true'] {
+  --inner-size: 230px;
+  --outer-size: 490px;
+}
+
+.stealth-reveal-layer {
+  -webkit-mask-image: radial-gradient(
+    circle at var(--mouse-x, 68%) var(--mouse-y, 44%),
+    black var(--inner-size, 140px),
+    transparent var(--outer-size, 340px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--mouse-x, 68%) var(--mouse-y, 44%),
+    black var(--inner-size, 140px),
+    transparent var(--outer-size, 340px)
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition:
+    --inner-size 0.22s ease-out,
+    --outer-size 0.22s ease-out;
+}
+
+/* Subtle ambient recon sweep across the Harbour Bridge & operative */
+.stealth-recon-beacon {
+  background: radial-gradient(
+    circle at 64% 42%,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(56, 189, 248, 0.06) 24%,
+    transparent 52%
+  );
+  opacity: 0.72;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes recon-sweep {
+  0% {
+    transform: translate3d(-16%, -4%, 0);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0);
+  }
+  100% {
+    transform: translate3d(-16%, -4%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stealth-recon-beacon[data-sweep='playing'] {
+    animation: recon-sweep 11s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stealth-reveal-layer {
+    transition: none;
+  }
+
+  .stealth-recon-beacon,
+  .stealth-recon-beacon[data-sweep='playing'] {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Non-color-only active tab indicator (WCAG 1.4.1 & MWG tabs) */
+.cartridge-tab {
+  position: relative;
+}
+
+.cartridge-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.75rem 0;
+  border-block-end: 3px solid var(--accent-cartridge, #38bdf8);
+  border-radius: 9999px;
+}
+
+/* Subtle tactical grid pattern */
+.tactical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
