@@ -1,0 +1,19 @@
+# Core6 Quest
+
+**Everyone plays. Core6 runs the adventure.**
+
+Core6 Quest pairs an interactive server-side AI Game Master with a deterministic 3D XCOM-style tactical combat arena and physical d6 dice rolled at the family table.
+
+## Authoritative Documentation
+- **Master Specification, Acceptance Gates & Agent Swarm Playbook:** [CORE6_QUEST_MASTER_SPEC.md](file:///Volumes/Morgana/Dev/Core6/Core6Quest/CORE6_QUEST_MASTER_SPEC.md)
+- **Google Drive Master Doc (Priority 1):** [`Anti-Gravity Core6 Quest Specification`](https://docs.google.com/document/d/1X2WFlEIw_KHyNIww9EaJHZ_l4K0UZnnRPVpxGe34eYs/edit)
+- **Staged Brand & Concept Art Assets:** [assets/reference/](file:///Volumes/Morgana/Dev/Core6/Core6Quest/assets/reference/)
+
+## Directory Structure
+- `CORE6_QUEST_MASTER_SPEC.md` — Complete v2.0 build requirements, Drive/local asset map, acceptance gates (W, A–F), and cold-start Swarm Playbook.
+- `assets/reference/` — Official Core6 Quest logos, Lumenos City tactical reference scenes, and approved 3D isometric board concept.
+- `website/` — Local AAA launch website concept proof (dark Sydney stealth flashlight hero, cartridge switcher, live tactical shot preview).
+
+## Governance Rules
+- **Git:** `git commit`, `git pull`, `git push` only. **No GitHub Actions, no `git merge`, no remote CI builds.**
+- **Cloud / Production:** Local proof first; GCP project (`core6-quest`, Sydney, scale-to-zero), Firebase Hosting, and GoDaddy DNS (`quest.core6rpg.com`) remain gated pending CEO deployment approval.
