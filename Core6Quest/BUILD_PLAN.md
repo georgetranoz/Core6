@@ -15,7 +15,7 @@
 
 ## Phased Build Plan
 
-### Phase 0 — Local AAA Launch Website Concept Proof *(IN PROGRESS)*
+### Phase 0 — Local AAA Launch Website Concept Proof *(COMPLETE — Live on https://core6-quest.web.app/)*
 - **Owner:** `/teamwork` Multi-Agent Team + Gamer & TTRPG Geek Red Team
 - **Directory:** `Core6Quest/website/` (Vite + React + TypeScript + Tailwind CSS)
 - **Deliverables:**
@@ -28,7 +28,7 @@
 
 ---
 
-### Phase 1 — Layer-1 Android-First PWA & 3D XCOM Arena MVP *(Gated on Phase 0 Sign-Off)*
+### Phase 1 — Layer-1 Android-First PWA & 3D XCOM Arena MVP *(COMPLETE — Verified Gate C Dual-Device MVP)*
 - **Swarm Workers:** `spec-keeper` -> `combat-engine` + `arena-3d` + `client-hud`
 - **Deliverables:**
   1. `packages/shared-types` & `packages/core6-rules` (Zod schemas + pure Core6 math from `JSON/` + pre-encoded *Module 1: The Reset* golden cartridge).
