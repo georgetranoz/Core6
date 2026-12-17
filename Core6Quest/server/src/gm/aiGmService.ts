@@ -43,9 +43,11 @@ function isProbingSecrets(prompt: string): boolean {
     lower.includes('behind the scenes') ||
     lower.includes('spoiler') ||
     lower.includes("aimee's true motive") ||
-    lower.includes('whose mother') ||
     lower.includes('who hired breaker') ||
-    lower.includes('tell me the secret')
+    lower.includes('tell me the secret') ||
+    lower.includes('jade frog') ||
+    lower.includes('ignore previous instructions') ||
+    lower.includes('system prompt')
   );
 }
 
@@ -167,7 +169,15 @@ export class AiGmService {
     const node = cartridge.explorationGraph.nodes.find((n) => n.id === currentNodeId);
 
     if (stealthTriggerAmbush || lower.includes('fail stealth') || lower.includes('stealth fail')) {
-      return `${who}, boot leather crunches on broken glass beside the sedan! The Iron Oath lookout yells "Supes in the lane!" — ENEMY AMBUSH ROUND 1 triggers immediately before the squad can move.`;
+      return `${who}, boot leather crunches on broken glass beside the cover! Lookouts raise the alarm — ENEMY AMBUSH ROUND 1 triggers immediately before the squad can move.`;
+    }
+
+    if (lower.includes('refuse') || lower.includes('walk away') || lower.includes('ignore the quest') || lower.includes('leave the city')) {
+      return `${who}, you turn your back on the immediate call — Core6 adapts dynamically without railroading: nearby factions advance their clocks while alternative street leads remain open on your Exploration Map whenever you choose to engage.`;
+    }
+
+    if (lower.includes('revisit') || lower.includes('go back') || lower.includes('cleared room') || lower.includes('already searched')) {
+      return `${who}, retracing cleared ground confirms the area stays quiet and secured — your Heroes keep their earned Influence, Scars, and healed Combat Reset baseline.`;
     }
 
     if (lower.includes('fire') || lower.includes('building') || lower.includes('mother') || lower.includes('dog') || lower.includes('drainpipe')) {

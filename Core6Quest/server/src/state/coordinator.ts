@@ -1,5 +1,6 @@
 import type {
   AdventureCartridge,
+  CartridgeSummary,
   CartridgeThemeId,
   CombatActionType,
   CombatStateTable,
@@ -10,6 +11,7 @@ import type {
   HeroUpdatePatch,
   InitiativeMode,
   PlayerParticipant,
+  PublicAdventureCartridge,
   RollResultInput,
   RoomSnapshot,
   SessionRoom,
@@ -18,9 +20,12 @@ import type {
 import {
   MODULE1_THE_RESET_CARTRIDGE,
   OwnershipError,
+  PHANDELVER_CORE6_CARTRIDGE,
   assertHeroOwnership,
   calculateGridDistance,
   computeShotPreview,
+  extractCartridgeFromText,
+  generateSessionPackPdf,
   resolveDamageFromSuccesses,
   stripGmSecrets,
 } from '@core6/core6-rules';
@@ -28,6 +33,7 @@ import { advanceTurnPhase } from '../engine/turnMachine.js';
 import { findShortestPath } from '../engine/tacticalGrid.js';
 import { resolveDeterministicEnemyTurn } from '../engine/enemyAI.js';
 import { AiGmService } from '../gm/aiGmService.js';
+import { extractTextFromPdfBuffer } from '../ingestion/pdfParser.js';
 
 export class CoordinatorHttpError extends Error {
   constructor(
@@ -43,6 +49,8 @@ export class CoordinatorHttpError extends Error {
 export interface StatePersistenceAdapter {
   saveRoom(room: SessionRoom): Promise<void>;
   loadRoom(joinCode: string): Promise<SessionRoom | undefined>;
+  saveCartridge?(cartridge: AdventureCartridge): Promise<void>;
+  loadAllCartridges?(): Promise<AdventureCartridge[]>;
 }
 
 export class InMemoryPersistenceAdapter implements StatePersistenceAdapter {
@@ -65,6 +73,10 @@ interface InternalRoomRecord {
 
 export class CentralizedRoomCoordinator {
   private readonly store = new Map<string, InternalRoomRecord>();
+  private readonly cartridges = new Map<string, AdventureCartridge>([
+    [MODULE1_THE_RESET_CARTRIDGE.id, structuredClone(MODULE1_THE_RESET_CARTRIDGE)],
+    [PHANDELVER_CORE6_CARTRIDGE.id, structuredClone(PHANDELVER_CORE6_CARTRIDGE)],
+  ]);
   private readonly roomLocks = new Map<string, Promise<void>>();
   private readonly aiGm = new AiGmService();
   private onSnapshotBroadcast?: (joinCode: string, snapshot: RoomSnapshot) => void;
@@ -100,12 +112,98 @@ export class CentralizedRoomCoordinator {
     }
   }
 
+  private async resolveRecordOrThrow(joinCode: string): Promise<InternalRoomRecord> {
+    const code = joinCode.toUpperCase();
+    const cached = this.store.get(code);
+    if (cached) return cached;
+
+    const loaded = await this.persistence.loadRoom(code);
+    if (!loaded) {
+      throw new CoordinatorHttpError(404, `Session room "${joinCode}" not found.`, 'ROOM_NOT_FOUND');
+    }
+    if (this.persistence.loadAllCartridges) {
+      const savedCarts = await this.persistence.loadAllCartridges();
+      for (const c of savedCarts) this.cartridges.set(c.id, c);
+    }
+    const cartridge =
+      this.cartridges.get(loaded.cartridgeId) ?? structuredClone(MODULE1_THE_RESET_CARTRIDGE);
+    const rec: InternalRoomRecord = { room: loaded, cartridge };
+    this.store.set(code, rec);
+    return rec;
+  }
+
   private getRecordOrThrow(joinCode: string): InternalRoomRecord {
     const record = this.store.get(joinCode.toUpperCase());
     if (!record) {
       throw new CoordinatorHttpError(404, `Session room "${joinCode}" not found.`, 'ROOM_NOT_FOUND');
     }
     return record;
+  }
+
+  listCartridges(): CartridgeSummary[] {
+    return Array.from(this.cartridges.values()).map((c) => ({
+      id: c.id,
+      title: c.title,
+      sourceSystem: c.sourceSystem,
+      themePreset: c.themePreset,
+      recommendedHeroCount: c.recommendedHeroCount,
+      recommendedXpBand: c.recommendedXpBand,
+      explorationNodeCount: c.explorationGraph.nodes.length,
+      combatEncounterCount: c.encounters.length,
+    }));
+  }
+
+  async ingestCartridge(params: {
+    rawText?: string;
+    pdfBase64?: string;
+    fileName?: string;
+    titleOverride?: string;
+  }): Promise<{ summary: CartridgeSummary; publicCartridge: PublicAdventureCartridge }> {
+    let text = params.rawText?.trim() || '';
+    if (!text && params.pdfBase64) {
+      const buf = Buffer.from(params.pdfBase64, 'base64');
+      text = await extractTextFromPdfBuffer(buf);
+    }
+    if (!text || text.length < 15) {
+      throw new CoordinatorHttpError(400, 'Uploaded file contained no readable adventure text.', 'EMPTY_CARTRIDGE');
+    }
+    const extracted = extractCartridgeFromText({
+      rawText: text,
+      fileName: params.fileName,
+      titleOverride: params.titleOverride,
+    });
+    this.cartridges.set(extracted.id, extracted);
+    if (this.persistence.saveCartridge) {
+      await this.persistence.saveCartridge(extracted);
+    }
+    const publicCartridge = stripGmSecrets(extracted);
+    return {
+      publicCartridge,
+      summary: {
+        id: extracted.id,
+        title: extracted.title,
+        sourceSystem: extracted.sourceSystem,
+        themePreset: extracted.themePreset,
+        recommendedHeroCount: extracted.recommendedHeroCount,
+        recommendedXpBand: extracted.recommendedXpBand,
+        explorationNodeCount: extracted.explorationGraph.nodes.length,
+        combatEncounterCount: extracted.encounters.length,
+      },
+    };
+  }
+
+  async getSessionPackPdfBytes(cartridgeId: string): Promise<{ pdf: Uint8Array; fileName: string }> {
+    if (this.persistence.loadAllCartridges && !this.cartridges.has(cartridgeId)) {
+      const savedCarts = await this.persistence.loadAllCartridges();
+      for (const c of savedCarts) this.cartridges.set(c.id, c);
+    }
+    const cart = this.cartridges.get(cartridgeId);
+    if (!cart) {
+      throw new CoordinatorHttpError(404, `Cartridge "${cartridgeId}" not found.`, 'CARTRIDGE_NOT_FOUND');
+    }
+    const pdf = await generateSessionPackPdf(stripGmSecrets(cart));
+    const safeName = cart.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    return { pdf, fileName: `${safeName}-session-pack.pdf` };
   }
 
   private toPublicSnapshot(record: InternalRoomRecord): RoomSnapshot {
@@ -138,8 +236,12 @@ export class CentralizedRoomCoordinator {
     displayName?: string;
     heroId?: string;
     customJoinCode?: string;
+    cartridgeId?: string;
   }): Promise<{ snapshot: RoomSnapshot; participantId: string }> {
-    const cartridge = structuredClone(MODULE1_THE_RESET_CARTRIDGE);
+    const template =
+      (params.cartridgeId ? this.cartridges.get(params.cartridgeId) : undefined) ??
+      MODULE1_THE_RESET_CARTRIDGE;
+    const cartridge = structuredClone(template);
     const heroes = structuredClone(cartridge.preGenHeroes);
     const joinCode = (params.customJoinCode || this.generateJoinCode()).toUpperCase();
     const hostParticipantId = `p1_${Math.random().toString(36).slice(2, 8)}`;
@@ -167,6 +269,17 @@ export class CentralizedRoomCoordinator {
       themePreset: cartridge.themePreset,
       audioHostParticipantId: hostParticipantId,
       isAudioActive: true,
+      voiceMode: 'TEXT_FREE',
+      voicePaused: false,
+      voiceLedger: {
+        accountId: hostParticipantId,
+        ratePerMinuteUsd: 0.3,
+        trialSecondsRemaining: 0,
+        activeSecondsBilled: 0,
+        totalBilledUsd: 0,
+        creditBalanceUsd: 10,
+        sessionEvents: [],
+      },
       turnPhase: 'EXPLORATION',
       participants: [host],
       heroes,
@@ -192,7 +305,7 @@ export class CentralizedRoomCoordinator {
   }
 
   async getSnapshot(joinCode: string): Promise<RoomSnapshot> {
-    const record = this.getRecordOrThrow(joinCode);
+    const record = await this.resolveRecordOrThrow(joinCode);
     return this.toPublicSnapshot(record);
   }
 
@@ -859,6 +972,111 @@ export class CentralizedRoomCoordinator {
       this.onGmBroadcast?.(room.joinCode, gmReply);
       const snapshot = await this.commitAndBroadcast(room.joinCode, record);
       return { snapshot, gmReply };
+    });
+  }
+
+  async updateVoiceMeter(params: {
+    joinCode: string;
+    participantId: string;
+    action: 'START_VOICE' | 'PAUSE_VOICE' | 'RESUME_VOICE' | 'SWITCH_TEXT_FREE' | 'TICK' | 'TOP_UP';
+    seconds?: number;
+    topUpUsd?: number;
+  }): Promise<RoomSnapshot> {
+    return this.withRoomLock(params.joinCode, async () => {
+      const record = await this.resolveRecordOrThrow(params.joinCode);
+      const { room } = record;
+      const actor = room.participants.find((p) => p.participantId === params.participantId);
+      if (!actor) {
+        throw new CoordinatorHttpError(404, 'Participant not found.', 'PARTICIPANT_NOT_FOUND');
+      }
+
+      if (params.action === 'TOP_UP') {
+        const add = Math.max(1, params.topUpUsd ?? 5);
+        room.voiceLedger.creditBalanceUsd = Number((room.voiceLedger.creditBalanceUsd + add).toFixed(4));
+        room.voiceLedger.sessionEvents.push({
+          id: `v_${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          action: 'TOP_UP',
+          deltaSeconds: 0,
+          deltaUsd: add,
+          note: `Added +$${add.toFixed(2)} Live Voice credits.`,
+        });
+        return this.commitAndBroadcast(room.joinCode, record);
+      }
+
+      if (actor.role !== 'HOST') {
+        throw new CoordinatorHttpError(
+          403,
+          'Silent Client phones cannot meter Live Voice ($0). Only the Audio Host controls Live Voice.',
+          'CLIENT_AUDIO_LOCKED'
+        );
+      }
+
+      if (params.action === 'START_VOICE') {
+        room.voiceMode = 'LIVE_VOICE';
+        room.voicePaused = false;
+        room.voiceLedger.sessionEvents.push({
+          id: `v_${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          action: 'START_VOICE',
+          deltaSeconds: 0,
+          deltaUsd: 0,
+          note: 'Live Voice AI GM active ($0.30/min metered only on Host).',
+        });
+      } else if (params.action === 'PAUSE_VOICE') {
+        room.voicePaused = true;
+        room.voiceLedger.sessionEvents.push({
+          id: `v_${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          action: 'PAUSE_VOICE',
+          deltaSeconds: 0,
+          deltaUsd: 0,
+          note: 'Voice paused — billing timer frozen at $0/s.',
+        });
+      } else if (params.action === 'RESUME_VOICE') {
+        room.voiceMode = 'LIVE_VOICE';
+        room.voicePaused = false;
+        room.voiceLedger.sessionEvents.push({
+          id: `v_${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          action: 'RESUME_VOICE',
+          deltaSeconds: 0,
+          deltaUsd: 0,
+          note: 'Live Voice resumed.',
+        });
+      } else if (params.action === 'SWITCH_TEXT_FREE') {
+        room.voiceMode = 'TEXT_FREE';
+        room.voicePaused = false;
+        room.voiceLedger.sessionEvents.push({
+          id: `v_${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          action: 'SWITCH_TEXT_FREE',
+          deltaSeconds: 0,
+          deltaUsd: 0,
+          note: 'Switched to Free Text AI GM ($0 forever).',
+        });
+      } else if (params.action === 'TICK') {
+        if (room.voiceMode === 'LIVE_VOICE' && !room.voicePaused) {
+          const secs = Math.max(0, Math.min(300, Math.floor(params.seconds ?? 1)));
+          const charge = Number(((secs / 60) * room.voiceLedger.ratePerMinuteUsd).toFixed(4));
+          room.voiceLedger.activeSecondsBilled += secs;
+          room.voiceLedger.totalBilledUsd = Number((room.voiceLedger.totalBilledUsd + charge).toFixed(4));
+          room.voiceLedger.creditBalanceUsd = Math.max(
+            0,
+            Number((room.voiceLedger.creditBalanceUsd - charge).toFixed(4))
+          );
+          room.voiceLedger.sessionEvents.push({
+            id: `v_${Date.now()}`,
+            timestamp: new Date().toISOString(),
+            action: 'TICK',
+            deltaSeconds: secs,
+            deltaUsd: charge,
+            note: `Metered ${secs}s active Host voice ($${charge.toFixed(4)}).`,
+          });
+        }
+      }
+
+      return this.commitAndBroadcast(room.joinCode, record);
     });
   }
 }

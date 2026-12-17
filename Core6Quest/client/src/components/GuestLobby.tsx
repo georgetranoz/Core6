@@ -1,18 +1,32 @@
 import React, { useState } from 'react';
+import type { CartridgeSummary } from '@core6/shared-types';
 import { MODULE1_PREGEN_HEROES } from '@core6/core6-rules';
-import { Users, Shield, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Users, Shield, Sparkles, Volume2, VolumeX, BookOpen, FileUp } from 'lucide-react';
 import { assetUrl } from '../utils/assetUrl';
 
 const IS_SPARK_STANDALONE = import.meta.env.VITE_SPARK_STANDALONE === '1';
 
 interface GuestLobbyProps {
-  onCreateRoom: (displayName: string, heroId: string) => Promise<void>;
+  cartridges: CartridgeSummary[];
+  selectedCartridgeId: string;
+  onSelectCartridge: (id: string) => void;
+  onOpenCartridgeDrawer: () => void;
+  onCreateRoom: (displayName: string, heroId: string, cartridgeId: string) => Promise<void>;
   onJoinRoom: (joinCode: string, displayName: string, heroId: string) => Promise<void>;
   error: string | null;
   busy: boolean;
 }
 
-export function GuestLobby({ onCreateRoom, onJoinRoom, error, busy }: GuestLobbyProps) {
+export function GuestLobby({
+  cartridges,
+  selectedCartridgeId,
+  onSelectCartridge,
+  onOpenCartridgeDrawer,
+  onCreateRoom,
+  onJoinRoom,
+  error,
+  busy,
+}: GuestLobbyProps) {
   const [mode, setMode] = useState<'create' | 'join'>('create');
   const [displayName, setDisplayName] = useState('Player 1');
   const [joinCode, setJoinCode] = useState('');
@@ -34,7 +48,7 @@ export function GuestLobby({ onCreateRoom, onJoinRoom, error, busy }: GuestLobby
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (mode === 'create') {
-      await onCreateRoom(displayName.trim() || 'Player 1', heroId);
+      await onCreateRoom(displayName.trim() || 'Player 1', heroId, selectedCartridgeId);
     } else {
       await onJoinRoom(joinCode.trim().toUpperCase(), displayName.trim() || 'Player 2', heroId);
     }
@@ -154,10 +168,35 @@ export function GuestLobby({ onCreateRoom, onJoinRoom, error, busy }: GuestLobby
                     />
                   </div>
                 ) : (
-                  <div className="flex flex-col justify-end">
-                    <div className="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs text-slate-300">
-                      Cartridge: <span className="font-bold text-cyan-300">Module 1 — The Reset</span>
-                    </div>
+                  <div className="flex flex-col justify-end gap-1">
+                    <label htmlFor="cartridge-select" className="flex items-center justify-between text-xs font-semibold text-cyan-300">
+                      <span className="inline-flex items-center gap-1">
+                        <BookOpen className="h-3.5 w-3.5" />
+                        Cartridge
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="open-cartridge-upload-btn"
+                        onClick={onOpenCartridgeDrawer}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200"
+                      >
+                        <FileUp className="h-3 w-3" />
+                        Upload PDF / Pack
+                      </button>
+                    </label>
+                    <select
+                      id="cartridge-select"
+                      data-testid="lobby-cartridge-select"
+                      value={selectedCartridgeId}
+                      onChange={(e) => onSelectCartridge(e.target.value)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                    >
+                      {cartridges.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.title}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 )}
               </div>

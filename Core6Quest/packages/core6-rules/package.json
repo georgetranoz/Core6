@@ -16,7 +16,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@core6/shared-types": "*"
+    "@core6/shared-types": "*",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
     "typescript": "^5.5.3",

@@ -381,6 +381,42 @@ export const GMMessageSchema = z.object({
 });
 export type GMMessage = z.infer<typeof GMMessageSchema>;
 
+export const VoiceBillingModeSchema = z.enum(['TEXT_FREE', 'LIVE_VOICE']);
+export type VoiceBillingMode = z.infer<typeof VoiceBillingModeSchema>;
+
+export const VoiceUsageEventSchema = z.object({
+  id: z.string(),
+  timestamp: z.string(),
+  action: z.enum(['START_VOICE', 'PAUSE_VOICE', 'RESUME_VOICE', 'SWITCH_TEXT_FREE', 'TICK', 'TOP_UP']),
+  deltaSeconds: z.number().int().min(0).default(0),
+  deltaUsd: z.number().min(0).default(0),
+  note: z.string(),
+});
+export type VoiceUsageEvent = z.infer<typeof VoiceUsageEventSchema>;
+
+export const VoiceUsageLedgerSchema = z.object({
+  accountId: z.string(),
+  ratePerMinuteUsd: z.number().default(0.3),
+  trialSecondsRemaining: z.number().int().min(0).default(0),
+  activeSecondsBilled: z.number().int().min(0).default(0),
+  totalBilledUsd: z.number().min(0).default(0),
+  creditBalanceUsd: z.number().min(0).default(10),
+  sessionEvents: z.array(VoiceUsageEventSchema).default([]),
+});
+export type VoiceUsageLedger = z.infer<typeof VoiceUsageLedgerSchema>;
+
+export const CartridgeSummarySchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  sourceSystem: z.enum(['CORE6', '5E_CONVERTED']),
+  themePreset: CartridgeThemeIdSchema,
+  recommendedHeroCount: z.string(),
+  recommendedXpBand: z.string(),
+  explorationNodeCount: z.number().int().min(0),
+  combatEncounterCount: z.number().int().min(0),
+});
+export type CartridgeSummary = z.infer<typeof CartridgeSummarySchema>;
+
 export const SessionRoomSchema = z.object({
   id: z.string(),
   joinCode: z.string(),
@@ -388,6 +424,9 @@ export const SessionRoomSchema = z.object({
   themePreset: CartridgeThemeIdSchema,
   audioHostParticipantId: z.string(),
   isAudioActive: z.boolean(),
+  voiceMode: VoiceBillingModeSchema.default('TEXT_FREE'),
+  voicePaused: z.boolean().default(false),
+  voiceLedger: VoiceUsageLedgerSchema,
   turnPhase: TurnPhaseSchema,
   participants: z.array(PlayerParticipantSchema),
   heroes: z.array(HeroSchema),

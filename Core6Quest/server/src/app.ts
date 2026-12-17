@@ -18,9 +18,14 @@ import {
 import {
   CentralizedRoomCoordinator,
   CoordinatorHttpError,
+  type StatePersistenceAdapter,
 } from './state/coordinator.js';
+import { FilePersistenceAdapter } from './state/filePersistence.js';
 
-export function createCore6ServerApp(options?: { serveClientDistDir?: string }) {
+export function createCore6ServerApp(options?: {
+  serveClientDistDir?: string;
+  persistence?: StatePersistenceAdapter;
+}) {
   const app = express();
   const rawCorsOrigins = process.env.CORS_ORIGIN?.trim();
   const allowedOrigins = rawCorsOrigins
@@ -40,9 +45,12 @@ export function createCore6ServerApp(options?: { serveClientDistDir?: string }) 
         : true,
     })
   );
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '15mb' }));
 
-  const coordinator = new CentralizedRoomCoordinator();
+  const persistence =
+    options?.persistence ??
+    (process.env.CORE6_DATA_DIR ? new FilePersistenceAdapter(process.env.CORE6_DATA_DIR) : undefined);
+  const coordinator = new CentralizedRoomCoordinator(persistence);
   const server = http.createServer(app);
   const wss = new WebSocketServer({ server, path: '/ws' });
 
@@ -110,6 +118,38 @@ export function createCore6ServerApp(options?: { serveClientDistDir?: string }) 
     });
   });
 
+  app.get('/api/cartridges', (_req, res) => {
+    res.json({ cartridges: coordinator.listCartridges() });
+  });
+
+  app.post('/api/cartridges/ingest', async (req, res, next) => {
+    try {
+      const body = z
+        .object({
+          rawText: z.string().optional(),
+          pdfBase64: z.string().optional(),
+          fileName: z.string().optional(),
+          titleOverride: z.string().optional(),
+        })
+        .parse(req.body ?? {});
+      const out = await coordinator.ingestCartridge(body);
+      res.status(201).json(out);
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  app.get('/api/cartridges/:id/session-pack.pdf', async (req, res, next) => {
+    try {
+      const { pdf, fileName } = await coordinator.getSessionPackPdfBytes(req.params.id);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+      res.send(Buffer.from(pdf));
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.post('/api/rooms', async (req, res, next) => {
     try {
       const body = z
@@ -117,6 +157,7 @@ export function createCore6ServerApp(options?: { serveClientDistDir?: string }) 
           displayName: z.string().optional(),
           heroId: z.string().optional(),
           customJoinCode: z.string().optional(),
+          cartridgeId: z.string().optional(),
         })
         .parse(req.body ?? {});
       const out = await coordinator.createGuestSession(body);
@@ -299,6 +340,33 @@ export function createCore6ServerApp(options?: { serveClientDistDir?: string }) 
         ...body,
       });
       res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  app.post('/api/rooms/:code/voice', async (req, res, next) => {
+    try {
+      const body = z
+        .object({
+          participantId: z.string(),
+          action: z.enum([
+            'START_VOICE',
+            'PAUSE_VOICE',
+            'RESUME_VOICE',
+            'SWITCH_TEXT_FREE',
+            'TICK',
+            'TOP_UP',
+          ]),
+          seconds: z.number().int().min(0).max(300).optional(),
+          topUpUsd: z.number().min(1).max(100).optional(),
+        })
+        .parse(req.body);
+      const snapshot = await coordinator.updateVoiceMeter({
+        joinCode: req.params.code,
+        ...body,
+      });
+      res.json(snapshot);
     } catch (err) {
       next(err);
     }

@@ -12,6 +12,10 @@ import {
   Copy,
   Check,
   Radio,
+  FileDown,
+  Pause,
+  Play,
+  Mic,
 } from 'lucide-react';
 import type { HostAudioState } from '../audio/hostAudioHub';
 
@@ -25,9 +29,13 @@ interface TopStatusBarProps {
   onToggleMute: () => void;
   onVolumeChange: (val: number) => void;
   onClaimAudioHost: () => void;
+  onVoiceAction: (
+    action: 'START_VOICE' | 'PAUSE_VOICE' | 'RESUME_VOICE' | 'SWITCH_TEXT_FREE' | 'TOP_UP'
+  ) => void;
   onToggleTheme: (next: CartridgeThemeId) => void;
   onOpenGmDrawer: () => void;
   onOpenHeroSheet: () => void;
+  onDownloadSessionPack: () => void;
   unreadGmCount: number;
 }
 
@@ -40,9 +48,11 @@ export function TopStatusBar({
   onToggleMute,
   onVolumeChange,
   onClaimAudioHost,
+  onVoiceAction,
   onToggleTheme,
   onOpenGmDrawer,
   onOpenHeroSheet,
+  onDownloadSessionPack,
   unreadGmCount,
 }: TopStatusBarProps) {
   const [copied, setCopied] = React.useState(false);
@@ -172,8 +182,55 @@ export function TopStatusBar({
                 step={0.1}
                 value={audioState.volume}
                 onChange={(e) => onVolumeChange(Number(e.target.value))}
-                className="hidden h-1.5 w-14 accent-cyan-400 sm:block"
+                className="hidden h-1.5 w-12 accent-cyan-400 sm:block"
               />
+              <button
+                type="button"
+                data-testid="voice-mode-toggle-btn"
+                onClick={() =>
+                  onVoiceAction(room.voiceMode === 'LIVE_VOICE' ? 'SWITCH_TEXT_FREE' : 'START_VOICE')
+                }
+                className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                  room.voiceMode === 'LIVE_VOICE'
+                    ? 'bg-emerald-500 text-slate-950'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+                title="Text AI GM is free forever ($0); Live Voice TTS bills $0.30/active min on Host"
+              >
+                {room.voiceMode === 'LIVE_VOICE' ? (
+                  <span className="inline-flex items-center gap-0.5">
+                    <Mic className="h-3 w-3" />
+                    $0.30/m
+                  </span>
+                ) : (
+                  'Text $0'
+                )}
+              </button>
+              {room.voiceMode === 'LIVE_VOICE' && (
+                <>
+                  <button
+                    type="button"
+                    data-testid="voice-pause-btn"
+                    onClick={() => onVoiceAction(room.voicePaused ? 'RESUME_VOICE' : 'PAUSE_VOICE')}
+                    className="rounded border border-slate-700 bg-slate-900 p-0.5 text-amber-300 hover:text-white"
+                    title={room.voicePaused ? 'Resume Voice Meter' : 'Pause (Freeze Billing)'}
+                  >
+                    {room.voicePaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                  </button>
+                  <span data-testid="voice-meter-readout" className="font-mono text-[10px] text-emerald-200">
+                    {room.voiceLedger.activeSecondsBilled}s•${room.voiceLedger.totalBilledUsd.toFixed(3)}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="voice-topup-btn"
+                    onClick={() => onVoiceAction('TOP_UP')}
+                    className="hidden rounded bg-slate-800 px-1 py-0.5 text-[10px] font-bold text-cyan-300 hover:bg-slate-700 sm:inline-block"
+                    title={`Balance: $${room.voiceLedger.creditBalanceUsd.toFixed(2)}`}
+                  >
+                    +$5
+                  </button>
+                </>
+              )}
             </>
           ) : (
             <button
@@ -184,10 +241,21 @@ export function TopStatusBar({
               title="Tap to take over Speaker Audio Hub"
             >
               <Radio className="h-3.5 w-3.5 text-amber-400" />
-              <span>SILENT CLIENT • Claim Audio</span>
+              <span>SILENT CLIENT ($0) • Claim Audio</span>
             </button>
           )}
         </div>
+
+        <button
+          type="button"
+          data-testid="download-session-pack-btn"
+          onClick={onDownloadSessionPack}
+          className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 font-semibold text-emerald-300 hover:border-emerald-400/50"
+          title="Download House-Style Player Session Pack PDF"
+        >
+          <FileDown className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Pack</span>
+        </button>
 
         <button
           type="button"

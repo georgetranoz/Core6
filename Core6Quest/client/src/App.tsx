@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
+  CartridgeSummary,
   CartridgeThemeId,
   CombatActionType,
   CombatStateTable,
@@ -7,10 +8,16 @@ import type {
   GMMessage,
   GridPos,
   HeroUpdatePatch,
+  PublicAdventureCartridge,
   RoomSnapshot,
   ShotPreview,
 } from '@core6/shared-types';
-import { computeShotPreview, calculateGridDistance } from '@core6/core6-rules';
+import {
+  MODULE1_THE_RESET_CARTRIDGE,
+  PHANDELVER_CORE6_CARTRIDGE,
+  calculateGridDistance,
+  computeShotPreview,
+} from '@core6/core6-rules';
 import { CartridgeThemeProvider } from './arena3d/CartridgeThemeProvider';
 import { TacticalArena3D } from './arena3d/TacticalArena3D';
 import { ExplorationMap } from './map2d/ExplorationMap';
@@ -19,8 +26,35 @@ import { TopStatusBar } from './components/TopStatusBar';
 import { TacticalHudBar } from './components/TacticalHudBar';
 import { AiGmDrawer } from './components/AiGmDrawer';
 import { HeroSheetDrawer } from './components/HeroSheetDrawer';
+import { CartridgeUploadDrawer } from './components/CartridgeUploadDrawer';
 import { HostAudioHub, type HostAudioState } from './audio/hostAudioHub';
 import { sparkLocalEngine } from './adapters/sparkLocalEngine';
+import { createPlatformAdapters } from './adapters/capacitorAdapters';
+
+const DEFAULT_CARTRIDGES: CartridgeSummary[] = [
+  {
+    id: MODULE1_THE_RESET_CARTRIDGE.id,
+    title: MODULE1_THE_RESET_CARTRIDGE.title,
+    sourceSystem: MODULE1_THE_RESET_CARTRIDGE.sourceSystem,
+    themePreset: MODULE1_THE_RESET_CARTRIDGE.themePreset,
+    recommendedHeroCount: MODULE1_THE_RESET_CARTRIDGE.recommendedHeroCount,
+    recommendedXpBand: MODULE1_THE_RESET_CARTRIDGE.recommendedXpBand,
+    explorationNodeCount: MODULE1_THE_RESET_CARTRIDGE.explorationGraph.nodes.length,
+    combatEncounterCount: MODULE1_THE_RESET_CARTRIDGE.encounters.length,
+  },
+  {
+    id: PHANDELVER_CORE6_CARTRIDGE.id,
+    title: PHANDELVER_CORE6_CARTRIDGE.title,
+    sourceSystem: PHANDELVER_CORE6_CARTRIDGE.sourceSystem,
+    themePreset: PHANDELVER_CORE6_CARTRIDGE.themePreset,
+    recommendedHeroCount: PHANDELVER_CORE6_CARTRIDGE.recommendedHeroCount,
+    recommendedXpBand: PHANDELVER_CORE6_CARTRIDGE.recommendedXpBand,
+    explorationNodeCount: PHANDELVER_CORE6_CARTRIDGE.explorationGraph.nodes.length,
+    combatEncounterCount: PHANDELVER_CORE6_CARTRIDGE.encounters.length,
+  },
+];
+
+const SESSION_RECOVERY_KEY = 'core6_active_session_v1';
 
 function computeClientReachableTiles(combat: CombatStateTable, unit: CombatUnit): GridPos[] {
   const occupied = new Set(
@@ -88,9 +122,13 @@ export function App() {
   const [gmDrawerOpen, setGmDrawerOpen] = useState(false);
   const [gmPrefill, setGmPrefill] = useState<string | undefined>(undefined);
   const [heroSheetOpen, setHeroSheetOpen] = useState(false);
+  const [cartridgeDrawerOpen, setCartridgeDrawerOpen] = useState(false);
+  const [cartridges, setCartridges] = useState<CartridgeSummary[]>(DEFAULT_CARTRIDGES);
+  const [selectedCartridgeId, setSelectedCartridgeId] = useState(MODULE1_THE_RESET_CARTRIDGE.id);
   const [unreadGmCount, setUnreadGmCount] = useState(0);
 
-  const audioHubRef = useRef(new HostAudioHub());
+  const platformAdaptersRef = useRef(createPlatformAdapters());
+  const audioHubRef = useRef(new HostAudioHub(platformAdaptersRef.current.audioAdapter));
   const [audioState, setAudioState] = useState<HostAudioState>(() => audioHubRef.current.getState());
   const lastSpokenGmIdRef = useRef<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -107,6 +145,68 @@ export function App() {
     () => room?.participants.find((p) => p.participantId === participantId),
     [room, participantId]
   );
+
+  // Load cartridge catalog & restore last active room across page reload (Gate E3)
+  useEffect(() => {
+    const loadCatalog = IS_SPARK_STANDALONE
+      ? sparkLocalEngine.listCartridges()
+      : apiJson<{ cartridges: CartridgeSummary[] }>('/api/cartridges').then((r) => r.cartridges);
+    loadCatalog
+      .then((list) => {
+        if (list.length > 0) setCartridges(list);
+      })
+      .catch(() => {});
+
+    try {
+      const saved = window.sessionStorage.getItem(SESSION_RECOVERY_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as { joinCode: string; participantId: string };
+        if (parsed.joinCode && parsed.participantId) {
+          const fetchSnap = IS_SPARK_STANDALONE
+            ? sparkLocalEngine.getSnapshot(parsed.joinCode)
+            : apiJson<RoomSnapshot>(`/api/rooms/${parsed.joinCode}`);
+          fetchSnap
+            .then((snap) => {
+              setParticipantId(parsed.participantId);
+              setSnapshot(snap);
+            })
+            .catch(() => {
+              window.sessionStorage.removeItem(SESSION_RECOVERY_KEY);
+            });
+        }
+      }
+    } catch {
+      // ignore session recovery errors
+    }
+  }, []);
+
+  // Persist active session pointer on reload
+  useEffect(() => {
+    if (room?.joinCode && participantId) {
+      window.sessionStorage.setItem(
+        SESSION_RECOVERY_KEY,
+        JSON.stringify({ joinCode: room.joinCode, participantId })
+      );
+    }
+  }, [room?.joinCode, participantId]);
+
+  // Meter Live Voice at US$0.30/active minute ONLY when Host audio is unpaused (Gate E2)
+  useEffect(() => {
+    if (!room?.joinCode || !participantId || !myParticipant) return;
+    if (myParticipant.role !== 'HOST' || room.voiceMode !== 'LIVE_VOICE' || room.voicePaused) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      const tickCall = IS_SPARK_STANDALONE
+        ? sparkLocalEngine.updateVoiceMeter(room.joinCode, participantId, 'TICK', 1)
+        : apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/voice`, {
+            method: 'POST',
+            body: JSON.stringify({ participantId, action: 'TICK', seconds: 1 }),
+          });
+      tickCall.then(setSnapshot).catch(() => {});
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [room?.joinCode, room?.voiceMode, room?.voicePaused, participantId, myParticipant]);
 
   const myHero = useMemo(
     () => room?.heroes.find((h) => h.ownerParticipantId === participantId) ?? room?.heroes[0],
@@ -245,21 +345,78 @@ export function App() {
     return computeClientReachableTiles(room.combatState, selectedUnit);
   }, [room?.combatState, selectedUnit, actionMode, participantId]);
 
-  const handleCreateRoom = async (displayName: string, heroId: string) => {
+  const handleCreateRoom = async (displayName: string, heroId: string, cartridgeId: string) => {
     setBusy(true);
     setLobbyError(null);
     try {
       await audioHubRef.current.unlockAudio();
       const res = IS_SPARK_STANDALONE
-        ? await sparkLocalEngine.createGuestSession(displayName, heroId)
+        ? await sparkLocalEngine.createGuestSession(displayName, heroId, cartridgeId)
         : await apiJson<{ snapshot: RoomSnapshot; participantId: string }>('/api/rooms', {
             method: 'POST',
-            body: JSON.stringify({ displayName, heroId }),
+            body: JSON.stringify({ displayName, heroId, cartridgeId }),
           });
       setParticipantId(res.participantId);
       setSnapshot(res.snapshot);
     } catch (err) {
       setLobbyError(err instanceof Error ? err.message : 'Unable to create room');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleIngestModule = async (params: {
+    rawText?: string;
+    pdfBase64?: string;
+    fileName: string;
+  }): Promise<CartridgeSummary> => {
+    const out = IS_SPARK_STANDALONE
+      ? await sparkLocalEngine.ingestCartridge(params)
+      : await apiJson<{ summary: CartridgeSummary; publicCartridge: PublicAdventureCartridge }>(
+          '/api/cartridges/ingest',
+          {
+            method: 'POST',
+            body: JSON.stringify(params),
+          }
+        );
+    setCartridges((prev) => [...prev, out.summary]);
+    setSelectedCartridgeId(out.summary.id);
+    return out.summary;
+  };
+
+  const handleDownloadSessionPack = async (cartId: string) => {
+    if (IS_SPARK_STANDALONE) {
+      const { bytes, fileName } = await sparkLocalEngine.getSessionPackPdfBytes(cartId);
+      const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Downloaded House-Style Session Pack: ${fileName}`);
+      return;
+    }
+    window.open(`${API_BASE}/api/cartridges/${encodeURIComponent(cartId)}/session-pack.pdf`, '_blank');
+  };
+
+  const handleVoiceAction = async (
+    action: 'START_VOICE' | 'PAUSE_VOICE' | 'RESUME_VOICE' | 'SWITCH_TEXT_FREE' | 'TOP_UP'
+  ) => {
+    if (!room || !participantId) return;
+    setBusy(true);
+    try {
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.updateVoiceMeter(room.joinCode, participantId, action, 1, 5)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/voice`, {
+            method: 'POST',
+            body: JSON.stringify({ participantId, action }),
+          });
+      setSnapshot(next);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Voice update failed');
     } finally {
       setBusy(false);
     }
@@ -491,12 +648,28 @@ export function App() {
 
   if (!room || !participantId || !myParticipant) {
     return (
-      <GuestLobby
-        onCreateRoom={handleCreateRoom}
-        onJoinRoom={handleJoinRoom}
-        error={lobbyError}
-        busy={busy}
-      />
+      <>
+        <GuestLobby
+          cartridges={cartridges}
+          selectedCartridgeId={selectedCartridgeId}
+          onSelectCartridge={setSelectedCartridgeId}
+          onOpenCartridgeDrawer={() => setCartridgeDrawerOpen(true)}
+          onCreateRoom={handleCreateRoom}
+          onJoinRoom={handleJoinRoom}
+          error={lobbyError}
+          busy={busy}
+        />
+        <CartridgeUploadDrawer
+          open={cartridgeDrawerOpen}
+          cartridges={cartridges}
+          selectedCartridgeId={selectedCartridgeId}
+          onClose={() => setCartridgeDrawerOpen(false)}
+          onSelectCartridge={setSelectedCartridgeId}
+          onIngestModule={handleIngestModule}
+          onDownloadSessionPack={handleDownloadSessionPack}
+          busy={busy}
+        />
+      </>
     );
   }
 
@@ -519,12 +692,14 @@ export function App() {
             setAudioState(audioHubRef.current.getState());
           }}
           onClaimAudioHost={handleClaimAudioHost}
+          onVoiceAction={handleVoiceAction}
           onToggleTheme={handleToggleTheme}
           onOpenGmDrawer={() => {
             setUnreadGmCount(0);
             setGmDrawerOpen(true);
           }}
           onOpenHeroSheet={() => setHeroSheetOpen(true)}
+          onDownloadSessionPack={() => handleDownloadSessionPack(room.cartridgeId)}
           unreadGmCount={unreadGmCount}
         />
 

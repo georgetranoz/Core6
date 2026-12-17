@@ -1,5 +1,6 @@
 import type {
   AdventureCartridge,
+  CartridgeSummary,
   CartridgeThemeId,
   CombatActionType,
   CombatStateTable,
@@ -10,6 +11,7 @@ import type {
   HeroUpdatePatch,
   InitiativeMode,
   PlayerParticipant,
+  PublicAdventureCartridge,
   ReconciledLogEntry,
   RoomSnapshot,
   SessionRoom,
@@ -17,16 +19,52 @@ import type {
 } from '@core6/shared-types';
 import {
   MODULE1_THE_RESET_CARTRIDGE,
+  PHANDELVER_CORE6_CARTRIDGE,
   assertHeroOwnership,
   calculateCoverBetween,
   calculateGridDistance,
   computeShotPreview,
+  extractCartridgeFromText,
+  generateSessionPackPdf,
   resolveDamageFromSuccesses,
   stripGmSecrets,
 } from '@core6/core6-rules';
 
 const STORAGE_PREFIX = 'core6_spark_room_';
+const CUSTOM_CART_KEY = 'core6_spark_custom_cartridges';
 const CHANNEL_NAME = 'core6-quest-spark-sync';
+
+function getCartridgeMap(): Map<string, AdventureCartridge> {
+  const map = new Map<string, AdventureCartridge>([
+    [MODULE1_THE_RESET_CARTRIDGE.id, MODULE1_THE_RESET_CARTRIDGE],
+    [PHANDELVER_CORE6_CARTRIDGE.id, PHANDELVER_CORE6_CARTRIDGE],
+  ]);
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_CART_KEY);
+    if (raw) {
+      const list = JSON.parse(raw) as AdventureCartridge[];
+      for (const c of list) map.set(c.id, c);
+    }
+  } catch {
+    // ignore corrupted local storage
+  }
+  return map;
+}
+
+function findCartridge(id: string): AdventureCartridge {
+  return getCartridgeMap().get(id) ?? MODULE1_THE_RESET_CARTRIDGE;
+}
+
+function decodePdfBase64TextInBrowser(base64: string): string {
+  const bin = atob(base64);
+  const matches: string[] = [];
+  const rx = /\(([^()\\]{2,200})\)\s*(?:Tj|TJ)/g;
+  let m: RegExpExecArray | null;
+  while ((m = rx.exec(bin)) !== null) {
+    matches.push(m[1].replace(/\\n/g, '\n'));
+  }
+  return matches.length > 0 ? matches.join('\n') : bin;
+}
 
 function storageKey(joinCode: string): string {
   return `${STORAGE_PREFIX}${joinCode.toUpperCase()}`;
@@ -47,10 +85,10 @@ function getChannel(): BroadcastChannel | null {
   return null;
 }
 
-function toSnapshot(room: SessionRoom, cartridge: AdventureCartridge = MODULE1_THE_RESET_CARTRIDGE): RoomSnapshot {
+function toSnapshot(room: SessionRoom): RoomSnapshot {
   return {
     room: structuredClone(room),
-    cartridge: stripGmSecrets(cartridge),
+    cartridge: stripGmSecrets(findCartridge(room.cartridgeId)),
   };
 }
 
@@ -264,8 +302,70 @@ export const sparkLocalEngine = {
     };
   },
 
-  async createGuestSession(displayName: string, heroId: string): Promise<{ snapshot: RoomSnapshot; participantId: string }> {
-    const cartridge = structuredClone(MODULE1_THE_RESET_CARTRIDGE);
+  async listCartridges(): Promise<CartridgeSummary[]> {
+    return Array.from(getCartridgeMap().values()).map((c) => ({
+      id: c.id,
+      title: c.title,
+      sourceSystem: c.sourceSystem,
+      themePreset: c.themePreset,
+      recommendedHeroCount: c.recommendedHeroCount,
+      recommendedXpBand: c.recommendedXpBand,
+      explorationNodeCount: c.explorationGraph.nodes.length,
+      combatEncounterCount: c.encounters.length,
+    }));
+  },
+
+  async ingestCartridge(params: {
+    rawText?: string;
+    pdfBase64?: string;
+    fileName?: string;
+    titleOverride?: string;
+  }): Promise<{ summary: CartridgeSummary; publicCartridge: PublicAdventureCartridge }> {
+    const text =
+      params.rawText?.trim() ||
+      (params.pdfBase64 ? decodePdfBase64TextInBrowser(params.pdfBase64) : '');
+    const extracted = extractCartridgeFromText({
+      rawText: text,
+      fileName: params.fileName,
+      titleOverride: params.titleOverride,
+    });
+    const raw = window.localStorage.getItem(CUSTOM_CART_KEY);
+    const list: AdventureCartridge[] = raw ? JSON.parse(raw) : [];
+    list.push(extracted);
+    window.localStorage.setItem(CUSTOM_CART_KEY, JSON.stringify(list));
+
+    return {
+      publicCartridge: stripGmSecrets(extracted),
+      summary: {
+        id: extracted.id,
+        title: extracted.title,
+        sourceSystem: extracted.sourceSystem,
+        themePreset: extracted.themePreset,
+        recommendedHeroCount: extracted.recommendedHeroCount,
+        recommendedXpBand: extracted.recommendedXpBand,
+        explorationNodeCount: extracted.explorationGraph.nodes.length,
+        combatEncounterCount: extracted.encounters.length,
+      },
+    };
+  },
+
+  async getSessionPackPdfBytes(cartridgeId: string): Promise<{ bytes: Uint8Array; fileName: string }> {
+    const cart = findCartridge(cartridgeId);
+    const bytes = await generateSessionPackPdf(stripGmSecrets(cart));
+    const safeName = cart.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    return { bytes, fileName: `${safeName}-session-pack.pdf` };
+  },
+
+  async getSnapshot(joinCode: string): Promise<RoomSnapshot> {
+    return toSnapshot(loadRoom(joinCode));
+  },
+
+  async createGuestSession(
+    displayName: string,
+    heroId: string,
+    cartridgeId = MODULE1_THE_RESET_CARTRIDGE.id
+  ): Promise<{ snapshot: RoomSnapshot; participantId: string }> {
+    const cartridge = structuredClone(findCartridge(cartridgeId));
     const heroes = structuredClone(cartridge.preGenHeroes);
     const joinCode = generateJoinCode();
     const hostId = `p1_${Math.random().toString(36).slice(2, 8)}`;
@@ -289,6 +389,17 @@ export const sparkLocalEngine = {
       themePreset: cartridge.themePreset,
       audioHostParticipantId: hostId,
       isAudioActive: true,
+      voiceMode: 'TEXT_FREE',
+      voicePaused: false,
+      voiceLedger: {
+        accountId: hostId,
+        ratePerMinuteUsd: 0.3,
+        trialSecondsRemaining: 0,
+        activeSecondsBilled: 0,
+        totalBilledUsd: 0,
+        creditBalanceUsd: 10,
+        sessionEvents: [],
+      },
       turnPhase: 'EXPLORATION',
       participants: [host],
       heroes,
@@ -385,7 +496,7 @@ export const sparkLocalEngine = {
     opts: { initiativeMode?: InitiativeMode; stealthCheckPassed?: boolean }
   ): Promise<RoomSnapshot> {
     const room = loadRoom(joinCode);
-    const encounter = MODULE1_THE_RESET_CARTRIDGE.encounters[0];
+    const encounter = findCartridge(room.cartridgeId).encounters[0] ?? MODULE1_THE_RESET_CARTRIDGE.encounters[0];
     let mode: InitiativeMode = opts.initiativeMode ?? 'ALTERNATING';
     let stealthTriggeredAmbush = false;
     if (opts.stealthCheckPassed === false) {
@@ -569,7 +680,7 @@ export const sparkLocalEngine = {
       combat.victoryAchieved = true;
       combat.turnPhase = 'COMBAT_AFTERMATH';
       room.turnPhase = 'COMBAT_AFTERMATH';
-      const aft = MODULE1_THE_RESET_CARTRIDGE.encounters[0].aftermath;
+      const aft = (findCartridge(room.cartridgeId).encounters[0] ?? MODULE1_THE_RESET_CARTRIDGE.encounters[0]).aftermath;
       for (const h of room.heroes) {
         if (!h.ownerParticipantId) continue;
         h.influencePublic += aft.publicInfluenceGain;
@@ -690,5 +801,46 @@ export const sparkLocalEngine = {
     room.gmTranscript.push(gmReply);
     const snapshot = persistAndBroadcast(room);
     return { snapshot, gmReply };
+  },
+
+  async updateVoiceMeter(
+    joinCode: string,
+    participantId: string,
+    action: 'START_VOICE' | 'PAUSE_VOICE' | 'RESUME_VOICE' | 'SWITCH_TEXT_FREE' | 'TICK' | 'TOP_UP',
+    seconds = 1,
+    topUpUsd = 5
+  ): Promise<RoomSnapshot> {
+    const room = loadRoom(joinCode);
+    const actor = room.participants.find((p) => p.participantId === participantId);
+    if (!actor) throw new Error('Participant not found');
+
+    if (action === 'TOP_UP') {
+      room.voiceLedger.creditBalanceUsd = Number((room.voiceLedger.creditBalanceUsd + topUpUsd).toFixed(4));
+      return persistAndBroadcast(room);
+    }
+    if (actor.role !== 'HOST') {
+      throw new Error('Silent Client phones remain $0 — only Audio Host controls Live Voice.');
+    }
+    if (action === 'START_VOICE') {
+      room.voiceMode = 'LIVE_VOICE';
+      room.voicePaused = false;
+    } else if (action === 'PAUSE_VOICE') {
+      room.voicePaused = true;
+    } else if (action === 'RESUME_VOICE') {
+      room.voiceMode = 'LIVE_VOICE';
+      room.voicePaused = false;
+    } else if (action === 'SWITCH_TEXT_FREE') {
+      room.voiceMode = 'TEXT_FREE';
+      room.voicePaused = false;
+    } else if (action === 'TICK' && room.voiceMode === 'LIVE_VOICE' && !room.voicePaused) {
+      const charge = Number(((seconds / 60) * room.voiceLedger.ratePerMinuteUsd).toFixed(4));
+      room.voiceLedger.activeSecondsBilled += seconds;
+      room.voiceLedger.totalBilledUsd = Number((room.voiceLedger.totalBilledUsd + charge).toFixed(4));
+      room.voiceLedger.creditBalanceUsd = Math.max(
+        0,
+        Number((room.voiceLedger.creditBalanceUsd - charge).toFixed(4))
+      );
+    }
+    return persistAndBroadcast(room);
   },
 };

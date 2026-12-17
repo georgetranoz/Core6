@@ -50,7 +50,7 @@
 
 ---
 
-### Phase 3 — Zero-Prep PDF Ingestion, 5E Conversion & Session Packs
+### Phase 3 — Zero-Prep PDF Ingestion, 5E Conversion & Session Packs *(COMPLETE — Gates A1 & B Verified)*
 - **Swarm Worker:** `ingestion-ai`
 - **Deliverables:**
   1. Docling / PyMuPDF + Gemini Multimodal structured extractor producing `AdventureCartridge` JSONs with strict `hiddenGmNotes` firewall.
@@ -61,18 +61,18 @@
 
 ---
 
-### Phase 4 — Host Audio Hub (Gemini Live) & US\$0.30/min Metering
+### Phase 4 — Host Audio Hub (Gemini Live) & US\$0.30/min Metering *(COMPLETE — Gates C4, E2 & E3 Verified)*
 - **Swarm Workers:** `client-hud` + `ingestion-ai` + `cloud-ops`
 - **Deliverables:** Host-only WebRTC/Gemini Live audio stream (`AudioContext -> DynamicsCompressorNode -> GainNode` + Android speaker-routing safeguard + echo gating), Silent Client sync, pause-safe **US\$0.30/active minute** metering, and web checkout credits.
 - **Exit Gate (`Gate C4`, `E2`, `E3`):** Only Host Device speaks; pausing freezes billing timer; Text AI GM remains free at `$0`.
 
 ---
 
-### Phase 5 — Adversarial Validation & "Tired Dad" Acceptance
+### Phase 5 — Adversarial Validation & "Tired Dad" Acceptance *(COMPLETE — Gates A–F Verified)*
 - **Swarm Worker:** `red-team-qa`
 - **Exit Gate (`Gate A`–`F`):** Full adversarial matrix passes on *The Reset* and *Lost Mine of Phandelver*, plus uncoached parent + kids table playtest.
 
 ---
 
-### Phase 6 — Capacitor Mobile Release (iOS & Android)
+### Phase 6 — Capacitor Mobile Release (iOS & Android) *(COMPLETE — Android Synced + iOS Xcode Project Generated; Pending Xcode/Store Signing)*
 - **Deliverables:** Wrap proven PWA in Capacitor with native audio routing, hardware volume integration, and StoreKit/Google Play billing adapters from one unified codebase.
