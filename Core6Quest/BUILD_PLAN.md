@@ -40,7 +40,7 @@
 
 ---
 
-### Phase 2 — Cloud Infrastructure, Live Website & Public Endpoint *(Gated on CEO Cloud Release)*
+### Phase 2 — Cloud Infrastructure, Live Website & Public Endpoint *(IN PROGRESS — Gate E4 Live Verified; Container Ready; Gate E1 Awaiting Billing & API Approval)*
 - **Swarm Worker:** `cloud-ops`
 - **Deliverables:**
   1. Create GCP project `core6-quest` (`australia-southeast1`) + link separate Core6 Billing Account.

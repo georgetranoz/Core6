@@ -22,7 +22,24 @@ import {
 
 export function createCore6ServerApp(options?: { serveClientDistDir?: string }) {
   const app = express();
-  app.use(cors());
+  const rawCorsOrigins = process.env.CORS_ORIGIN?.trim();
+  const allowedOrigins = rawCorsOrigins
+    ? rawCorsOrigins.split(',').map((o) => o.trim()).filter(Boolean)
+    : null;
+
+  app.use(
+    cors({
+      origin: allowedOrigins
+        ? (origin, callback) => {
+            if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+              callback(null, true);
+            } else {
+              callback(new Error(`Origin ${origin} not allowed by CORS_ORIGIN`));
+            }
+          }
+        : true,
+    })
+  );
   app.use(express.json({ limit: '1mb' }));
 
   const coordinator = new CentralizedRoomCoordinator();
@@ -84,7 +101,13 @@ export function createCore6ServerApp(options?: { serveClientDistDir?: string }) 
   });
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'core6-quest-phase1', timestamp: new Date().toISOString() });
+    res.json({
+      ok: true,
+      service: 'core6-quest-api',
+      region: process.env.CLOUD_RUN_REGION || 'local',
+      scaleToZero: true,
+      timestamp: new Date().toISOString(),
+    });
   });
 
   app.post('/api/rooms', async (req, res, next) => {

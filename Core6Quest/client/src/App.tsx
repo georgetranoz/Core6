@@ -43,8 +43,22 @@ function computeClientReachableTiles(combat: CombatStateTable, unit: CombatUnit)
   return out;
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+function buildWsUrl(joinCode: string, participantId: string): string {
+  const query = `roomCode=${encodeURIComponent(joinCode)}&participantId=${encodeURIComponent(participantId)}`;
+  if (API_BASE) {
+    const parsed = new URL(API_BASE);
+    const proto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${proto}//${parsed.host}/ws?${query}`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}/ws?${query}`;
+}
+
 async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const target = url.startsWith('http') ? url : `${API_BASE}${url}`;
+  const res = await fetch(target, {
     headers: { 'Content-Type': 'application/json' },
     ...init,
   });
@@ -136,8 +150,7 @@ export function App() {
   // WebSocket multi-device sync
   useEffect(() => {
     if (!room?.joinCode || !participantId) return;
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws?roomCode=${encodeURIComponent(room.joinCode)}&participantId=${encodeURIComponent(participantId)}`;
+    const wsUrl = buildWsUrl(room.joinCode, participantId);
     const ws = new WebSocket(wsUrl);
 
     ws.onmessage = (evt) => {
