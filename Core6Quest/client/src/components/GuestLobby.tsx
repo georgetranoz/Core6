@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { MODULE1_PREGEN_HEROES } from '@core6/core6-rules';
 import { Users, Shield, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
+
+const IS_SPARK_STANDALONE = import.meta.env.VITE_SPARK_STANDALONE === '1';
 
 interface GuestLobbyProps {
   onCreateRoom: (displayName: string, heroId: string) => Promise<void>;
@@ -44,20 +47,20 @@ export function GuestLobby({ onCreateRoom, onJoinRoom, error, busy }: GuestLobby
           {/* Left Hero Art / Positioning Column */}
           <div className="relative flex flex-col justify-between overflow-hidden border-b border-slate-800 p-6 md:col-span-2 md:border-b-0 md:border-r">
             <img
-              src="/assets/hero_sydney_operative.jpg"
+              src={assetUrl('/assets/hero_sydney_operative.jpg')}
               alt="Core6 Quest Sydney Operative"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
             />
             <div className="relative z-10">
               <div className="flex items-center gap-3">
                 <img
-                  src="/assets/core6_quest_logo.png"
+                  src={assetUrl('/assets/core6_quest_logo.png')}
                   alt="Core6 Quest emblem"
                   className="h-11 w-11 rounded-lg object-contain"
                 />
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-400">
-                    Layer-1 MVP Playtest
+                    {IS_SPARK_STANDALONE ? 'Spark Free Edition • Live Playtest' : 'Layer-1 MVP Playtest'}
                   </p>
                   <h1 className="text-xl font-extrabold tracking-tight text-white">Core6 Quest</h1>
                 </div>

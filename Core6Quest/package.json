@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace=@core6/shared-types && npm run build --workspace=@core6/core6-rules && npm run build --workspace=@core6/server && npm run build --workspace=@core6/client",
+    "build:hosting": "npm run build --workspace=@core6/shared-types && npm run build --workspace=@core6/core6-rules && VITE_BASE_PATH=/play/ VITE_SPARK_STANDALONE=1 npm run build --workspace=@core6/client && npm --prefix website run build && rm -rf website/dist/play && cp -R client/dist website/dist/play",
     "test": "npm run test --workspace=@core6/core6-rules && npm run test --workspace=@core6/server",
     "dev:server": "npm run dev --workspace=@core6/server",
     "dev:client": "npm run dev --workspace=@core6/client",

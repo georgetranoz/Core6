@@ -1,5 +1,6 @@
 import React from 'react';
 import type { CartridgeThemeId, ParticipantRole, SessionRoom } from '@core6/shared-types';
+import { assetUrl } from '../utils/assetUrl';
 import {
   Map,
   Box,
@@ -70,7 +71,7 @@ export function TopStatusBar({
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1.5">
           <img
-            src="/assets/core6_quest_logo.png"
+            src={assetUrl('/assets/core6_quest_logo.png')}
             alt="Core6"
             className="h-7 w-7 rounded object-contain"
           />

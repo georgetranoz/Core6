@@ -57,6 +57,13 @@ export function Navbar({ onOpenPlaytest }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href="/play/"
+            className="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-md border border-cyan-400/50 bg-cyan-950/70 px-3 py-2 font-tactical text-xs font-bold uppercase tracking-[0.08em] text-cyan-200 transition-colors hover:border-cyan-300 hover:bg-cyan-900/70 hover:text-white sm:inline-flex sm:px-4 sm:text-sm"
+          >
+            Play Alpha
+          </a>
+
           <button
             type="button"
             onClick={onOpenPlaytest}
@@ -100,6 +107,15 @@ export function Navbar({ onOpenPlaytest }: NavbarProps) {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/play/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-md border border-cyan-400/40 bg-cyan-950/60 px-3 py-2 font-tactical text-base font-bold uppercase tracking-[0.08em] text-cyan-200"
+              >
+                Play Alpha (3D PWA)
+              </a>
+            </li>
           </ul>
         </nav>
       )}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { CombatActionType, CombatUnit, Hero, ShotPreview } from '@core6/shared-types';
+import { assetUrl } from '../utils/assetUrl';
 import {
   Crosshair,
   Footprints,
@@ -71,7 +72,7 @@ export function TacticalHudBar({
             <div className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
               {myHero?.portraitAsset && (
                 <img
-                  src={myHero.portraitAsset}
+                  src={assetUrl(myHero.portraitAsset)}
                   alt={selectedUnit.name}
                   className="h-8 w-8 rounded-md object-cover"
                 />

@@ -20,6 +20,7 @@ import { TacticalHudBar } from './components/TacticalHudBar';
 import { AiGmDrawer } from './components/AiGmDrawer';
 import { HeroSheetDrawer } from './components/HeroSheetDrawer';
 import { HostAudioHub, type HostAudioState } from './audio/hostAudioHub';
+import { sparkLocalEngine } from './adapters/sparkLocalEngine';
 
 function computeClientReachableTiles(combat: CombatStateTable, unit: CombatUnit): GridPos[] {
   const occupied = new Set(
@@ -44,6 +45,7 @@ function computeClientReachableTiles(combat: CombatStateTable, unit: CombatUnit)
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const IS_SPARK_STANDALONE = import.meta.env.VITE_SPARK_STANDALONE === '1';
 
 function buildWsUrl(joinCode: string, participantId: string): string {
   const query = `roomCode=${encodeURIComponent(joinCode)}&participantId=${encodeURIComponent(participantId)}`;
@@ -147,9 +149,14 @@ export function App() {
     }
   }, [room?.combatState?.encounterId, room?.combatState?.victoryAchieved, participantId, selectedUnitId, room?.combatState]);
 
-  // WebSocket multi-device sync
+  // WebSocket multi-device sync (or BroadcastChannel in Spark Free Standalone mode)
   useEffect(() => {
     if (!room?.joinCode || !participantId) return;
+    if (IS_SPARK_STANDALONE) {
+      return sparkLocalEngine.subscribeRoom(room.joinCode, (nextSnap) => {
+        setSnapshot(nextSnap);
+      });
+    }
     const wsUrl = buildWsUrl(room.joinCode, participantId);
     const ws = new WebSocket(wsUrl);
 
@@ -208,6 +215,10 @@ export function App() {
       setServerPreview(null);
       return;
     }
+    if (IS_SPARK_STANDALONE) {
+      setServerPreview(null);
+      return;
+    }
     let cancelled = false;
     apiJson<ShotPreview>(`/api/rooms/${room.joinCode}/combat/preview`, {
       method: 'POST',
@@ -239,10 +250,12 @@ export function App() {
     setLobbyError(null);
     try {
       await audioHubRef.current.unlockAudio();
-      const res = await apiJson<{ snapshot: RoomSnapshot; participantId: string }>('/api/rooms', {
-        method: 'POST',
-        body: JSON.stringify({ displayName, heroId }),
-      });
+      const res = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.createGuestSession(displayName, heroId)
+        : await apiJson<{ snapshot: RoomSnapshot; participantId: string }>('/api/rooms', {
+            method: 'POST',
+            body: JSON.stringify({ displayName, heroId }),
+          });
       setParticipantId(res.participantId);
       setSnapshot(res.snapshot);
     } catch (err) {
@@ -256,13 +269,15 @@ export function App() {
     setBusy(true);
     setLobbyError(null);
     try {
-      const res = await apiJson<{ snapshot: RoomSnapshot; participantId: string }>(
-        `/api/rooms/${joinCode}/join`,
-        {
-          method: 'POST',
-          body: JSON.stringify({ displayName, heroId }),
-        }
-      );
+      const res = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.joinSession(joinCode, displayName, heroId)
+        : await apiJson<{ snapshot: RoomSnapshot; participantId: string }>(
+            `/api/rooms/${joinCode}/join`,
+            {
+              method: 'POST',
+              body: JSON.stringify({ displayName, heroId }),
+            }
+          );
       setParticipantId(res.participantId);
       setSnapshot(res.snapshot);
     } catch (err) {
@@ -290,14 +305,16 @@ export function App() {
     if (!room || !participantId || !selectedUnit) return;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/move`, {
-        method: 'POST',
-        body: JSON.stringify({
-          participantId,
-          unitId: selectedUnit.id,
-          to: pos,
-        }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.moveHeroToken(room.joinCode, participantId, selectedUnit.id, pos)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/move`, {
+            method: 'POST',
+            body: JSON.stringify({
+              participantId,
+              unitId: selectedUnit.id,
+              to: pos,
+            }),
+          });
       setSnapshot(next);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Move failed');
@@ -313,10 +330,12 @@ export function App() {
     if (!room) return;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/start`, {
-        method: 'POST',
-        body: JSON.stringify({ encounterId: 'enc_carjacking_blockade', ...opts }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.startCombatEncounter(room.joinCode, opts)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/start`, {
+            method: 'POST',
+            body: JSON.stringify({ encounterId: 'enc_carjacking_blockade', ...opts }),
+          });
       setSnapshot(next);
       setActiveView('ARENA');
       const firstEnemy = next.room.combatState?.units.find((u) => u.kind === 'ENEMY' && u.hp > 0);
@@ -336,18 +355,28 @@ export function App() {
     if (!room || !participantId || !selectedUnit || !targetUnit) return;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/roll`, {
-        method: 'POST',
-        body: JSON.stringify({
-          participantId,
-          attackerId: selectedUnit.id,
-          targetId: targetUnit.id,
-          mode: attackMode,
-          successes: opts.successes,
-          naturalSixes: opts.naturalSixes,
-          allOnesOnTwoPlus: opts.allOnesOnTwoPlus,
-        }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.reportRollResult(room.joinCode, {
+            participantId,
+            attackerId: selectedUnit.id,
+            targetId: targetUnit.id,
+            mode: attackMode,
+            successes: opts.successes,
+            naturalSixes: opts.naturalSixes,
+            allOnesOnTwoPlus: opts.allOnesOnTwoPlus,
+          })
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/roll`, {
+            method: 'POST',
+            body: JSON.stringify({
+              participantId,
+              attackerId: selectedUnit.id,
+              targetId: targetUnit.id,
+              mode: attackMode,
+              successes: opts.successes,
+              naturalSixes: opts.naturalSixes,
+              allOnesOnTwoPlus: opts.allOnesOnTwoPlus,
+            }),
+          });
       setSnapshot(next);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Attack failed');
@@ -361,10 +390,12 @@ export function App() {
     const unitId = selectedUnit?.id || `unit_${myHero?.id}`;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/action`, {
-        method: 'POST',
-        body: JSON.stringify({ participantId, unitId, action }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.performHeroAction(room.joinCode, participantId, unitId, action)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/combat/action`, {
+            method: 'POST',
+            body: JSON.stringify({ participantId, unitId, action }),
+          });
       setSnapshot(next);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Action failed');
@@ -377,10 +408,12 @@ export function App() {
     if (!room) return;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/explore`, {
-        method: 'POST',
-        body: JSON.stringify({ targetNodeId }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.moveExplorationNode(room.joinCode, targetNodeId)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/explore`, {
+            method: 'POST',
+            body: JSON.stringify({ targetNodeId }),
+          });
       setSnapshot(next);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Travel failed');
@@ -392,10 +425,12 @@ export function App() {
   const handleToggleTheme = async (themePreset: CartridgeThemeId) => {
     if (!room) return;
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/theme`, {
-        method: 'POST',
-        body: JSON.stringify({ themePreset }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.setThemePreset(room.joinCode, themePreset)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/theme`, {
+            method: 'POST',
+            body: JSON.stringify({ themePreset }),
+          });
       setSnapshot(next);
     } catch {
       // ignore
@@ -405,10 +440,12 @@ export function App() {
   const handleClaimAudioHost = async () => {
     if (!room || !participantId) return;
     await audioHubRef.current.unlockAudio();
-    const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/audio-host`, {
-      method: 'POST',
-      body: JSON.stringify({ participantId }),
-    });
+    const next = IS_SPARK_STANDALONE
+      ? await sparkLocalEngine.handoffAudioHost(room.joinCode, participantId)
+      : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/audio-host`, {
+          method: 'POST',
+          body: JSON.stringify({ participantId }),
+        });
     setSnapshot(next);
   };
 
@@ -416,13 +453,15 @@ export function App() {
     if (!room || !participantId) return;
     setBusy(true);
     try {
-      const res = await apiJson<{ snapshot: RoomSnapshot; gmReply: GMMessage }>(
-        `/api/rooms/${room.joinCode}/gm/chat`,
-        {
-          method: 'POST',
-          body: JSON.stringify({ participantId, content }),
-        }
-      );
+      const res = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.sendPlayerInput(room.joinCode, participantId, content)
+        : await apiJson<{ snapshot: RoomSnapshot; gmReply: GMMessage }>(
+            `/api/rooms/${room.joinCode}/gm/chat`,
+            {
+              method: 'POST',
+              body: JSON.stringify({ participantId, content }),
+            }
+          );
       setSnapshot(res.snapshot);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'GM message failed');
@@ -435,10 +474,12 @@ export function App() {
     if (!room || !participantId) return;
     setBusy(true);
     try {
-      const next = await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/heroes/${heroId}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ participantId, patch }),
-      });
+      const next = IS_SPARK_STANDALONE
+        ? await sparkLocalEngine.updateHero(room.joinCode, participantId, heroId, patch)
+        : await apiJson<RoomSnapshot>(`/api/rooms/${room.joinCode}/heroes/${heroId}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ participantId, patch }),
+          });
       setSnapshot(next);
       showToast('Hero sheet updated & synced.');
     } catch (err) {
